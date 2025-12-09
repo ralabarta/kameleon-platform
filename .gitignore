@@ -19,6 +19,8 @@ build/
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+.windsurf/
+.gemini/
 *.swp
 *.swo
 
