@@ -1,0 +1,10 @@
+packages:
+  - 'apps/*'
+  - 'apps/*/api'
+  - 'apps/*/web'
+  - 'packages/*'
+  - 'packages/shared/*'
+  - 'packages/*/types'
+  - 'packages/*/api'
+  - 'packages/*/client'
+  - 'packages/*/ui'

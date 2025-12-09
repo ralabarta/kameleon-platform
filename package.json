@@ -1,0 +1,59 @@
+{
+    "name": "kameleon-platform",
+    "version": "0.0.0",
+    "private": true,
+    "description": "KameleonLabs Platform - Modular application framework",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/kameleonlabs/kameleon-platform.git"
+    },
+    "author": "KameleonLabs",
+    "license": "UNLICENSED",
+    "engines": {
+        "node": ">=20.0.0",
+        "pnpm": ">=8.0.0"
+    },
+    "packageManager": "pnpm@8.15.4",
+    "scripts": {
+        "build": "turbo run build",
+        "dev": "turbo run dev",
+        "lint": "turbo run lint",
+        "lint:fix": "turbo run lint:fix",
+        "typecheck": "turbo run typecheck",
+        "test": "turbo run test",
+        "test:watch": "turbo run test:watch",
+        "clean": "turbo run clean && rm -rf node_modules .turbo",
+        "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
+        "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
+        "prepare": "husky install",
+        "changeset": "changeset",
+        "version-packages": "changeset version",
+        "release": "pnpm build && changeset publish",
+        "db:compose": "node tools/compose-schema.js",
+        "db:compose:cliente-x": "node tools/compose-schema.js apps/cliente-x/api/prisma"
+    },
+    "devDependencies": {
+        "@changesets/cli": "^2.27.1",
+        "@eslint/js": "^9.0.0",
+        "@types/node": "^20.11.0",
+        "eslint": "^9.0.0",
+        "eslint-plugin-import": "^2.29.1",
+        "eslint-plugin-react": "^7.34.0",
+        "eslint-plugin-react-hooks": "^4.6.0",
+        "husky": "^9.0.0",
+        "lint-staged": "^15.2.0",
+        "prettier": "^3.2.4",
+        "turbo": "^2.0.0",
+        "typescript": "^5.3.3",
+        "typescript-eslint": "^7.0.0"
+    },
+    "lint-staged": {
+        "*.{ts,tsx,js,jsx}": [
+            "eslint --fix",
+            "prettier --write"
+        ],
+        "*.{json,md,css}": [
+            "prettier --write"
+        ]
+    }
+}

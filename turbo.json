@@ -1,0 +1,45 @@
+{
+    "$schema": "https://turbo.build/schema.json",
+    "globalDependencies": [
+        "**/.env.*local",
+        "**/.env"
+    ],
+    "globalEnv": [
+        "NODE_ENV",
+        "CI"
+    ],
+    "tasks": {
+        "build": {
+            "dependsOn": [ "^build" ],
+            "outputs": [ "dist/**", ".next/**", "!.next/cache/**" ],
+            "cache": true
+        },
+        "dev": {
+            "cache": false,
+            "persistent": true
+        },
+        "lint": {
+            "dependsOn": [ "^build" ],
+            "cache": true
+        },
+        "lint:fix": {
+            "cache": false
+        },
+        "typecheck": {
+            "dependsOn": [ "^build" ],
+            "cache": true
+        },
+        "test": {
+            "dependsOn": [ "^build" ],
+            "outputs": [ "coverage/**" ],
+            "cache": true
+        },
+        "test:watch": {
+            "cache": false,
+            "persistent": true
+        },
+        "clean": {
+            "cache": false
+        }
+    }
+}
