@@ -1,7 +1,6 @@
 {
   "name": "@org/api-client",
   "version": "0.0.1",
-  "description": "HTTP client utilities for KameleonLabs Platform",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -12,25 +11,11 @@
       "require": "./dist/index.js"
     }
   },
-  "files": ["dist"],
   "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
-    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
-    "lint": "eslint src/",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "clean": "rm -rf dist .turbo"
-  },
-  "dependencies": {
-    "@org/types": "workspace:*"
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean"
   },
   "devDependencies": {
     "tsup": "^8.0.1",
-    "typescript": "^5.3.3",
-    "vitest": "^1.2.0"
-  },
-  "publishConfig": {
-    "access": "restricted"
+    "typescript": "^5.3.3"
   }
 }

@@ -108,7 +108,7 @@ export function createFetchClient(config: FetchClientConfig): FetchClient {
         if (!response.ok) {
           let errorBody: ErrorResponseBody = {};
           try {
-            errorBody = await response.json();
+            errorBody = (await response.json()) as ErrorResponseBody;
           } catch {
             // Si no hay JSON, usar defaults
           }

@@ -1,0 +1,14 @@
+{
+  "extends": "../../../tsconfig.node.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "declaration": true,
+    "skipLibCheck": true,
+    "noEmit": false
+  },
+  "include": ["src/client.ts", "src/index.ts"],
+  "exclude": ["src/generated/**/*", "node_modules"]
+}
