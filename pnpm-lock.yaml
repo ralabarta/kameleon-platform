@@ -162,6 +162,9 @@ importers:
         specifier: workspace:*
         version: link:../../shared/types
     devDependencies:
+      '@tanstack/react-query':
+        specifier: ^5.17.0
+        version: 5.90.12(react@18.3.1)
       '@testing-library/jest-dom':
         specifier: ^6.9.1
         version: 6.9.1
@@ -1648,7 +1651,6 @@ packages:
 
   /@tanstack/query-core@5.90.12:
     resolution: {integrity: sha512-T1/8t5DhV/SisWjDnaiU2drl6ySvsHj1bHBCWNXd+/T+Hh1cf6JodyEYMd5sgwm+b/mETT4EV3H+zCVczCU5hg==}
-    dev: false
 
   /@tanstack/react-query@5.90.12(react@18.3.1):
     resolution: {integrity: sha512-graRZspg7EoEaw0a8faiUASCyJrqjKPdqJ9EwuDRUF9mEYJ1YPczI9H+/agJ0mOJkPCJDk0lsz5QTrLZ/jQ2rg==}
@@ -1657,7 +1659,6 @@ packages:
     dependencies:
       '@tanstack/query-core': 5.90.12
       react: 18.3.1
-    dev: false
 
   /@testing-library/dom@9.3.4:
     resolution: {integrity: sha512-FlS4ZWlp97iiNWig0Muq8p+3rVDjRiYE+YKGbAqXOu9nwJFFOdL00kFpz42M+4huzYi86vAK1sOOfyOG45muIQ==}

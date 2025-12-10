@@ -137,6 +137,7 @@ export const es = {
     NETWORK_ERROR: 'Error de conexión. Por favor, intenta de nuevo',
     UNKNOWN_ERROR: 'Ha ocurrido un error inesperado',
   },
-} as const;
+};
 
+// Type definition (without 'as const' to allow flexibility for other languages)
 export type AuthTranslations = typeof es;

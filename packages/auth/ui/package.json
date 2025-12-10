@@ -29,6 +29,7 @@
     "@org/types": "workspace:*"
   },
   "devDependencies": {
+    "@tanstack/react-query": "^5.17.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^14.1.2",
     "@testing-library/user-event": "^14.6.1",

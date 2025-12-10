@@ -1,6 +1,7 @@
-import type { Request, Response, NextFunction } from 'express';
-import { z, ZodSchema, ZodError } from 'zod';
+import type { Request, Response, NextFunction, RequestHandler } from 'express';
+import { z, type ZodSchema, ZodError } from 'zod';
 
+import { asyncHandler } from './async-handler';
 import { ValidationError } from './domain-error';
 
 interface ValidationSchemas {
@@ -13,16 +14,17 @@ interface ValidationSchemas {
  * Middleware de validación con Zod.
  * Valida body, query y/o params según los schemas proporcionados.
  */
-export function validate(schemas: ValidationSchemas) {
-  return async (req: Request, _res: Response, next: NextFunction): Promise<void> => {
+export function validate(schemas: ValidationSchemas): RequestHandler {
+  return asyncHandler(async (req: Request, _res: Response, next: NextFunction): Promise<void> => {
     try {
       if (schemas.params) {
-        req.params = await schemas.params.parseAsync(req.params);
+        req.params = (await schemas.params.parseAsync(req.params)) as typeof req.params;
       }
       if (schemas.query) {
-        req.query = await schemas.query.parseAsync(req.query);
+        req.query = (await schemas.query.parseAsync(req.query)) as typeof req.query;
       }
       if (schemas.body) {
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
         req.body = await schemas.body.parseAsync(req.body);
       }
       next();
@@ -35,10 +37,10 @@ export function validate(schemas: ValidationSchemas) {
         }));
         next(new ValidationError(details));
       } else {
-        next(error);
+        throw error;
       }
     }
-  };
+  });
 }
 
 // === Schemas comunes reutilizables ===

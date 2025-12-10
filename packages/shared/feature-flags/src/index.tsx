@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
 
 // === Types ===
 export type FeatureFlags = Record<string, boolean>;
@@ -21,9 +21,12 @@ export interface FeatureFlagsProviderProps {
 export function FeatureFlagsProvider({ children, initialFlags = {} }: FeatureFlagsProviderProps) {
   const [flags, setFlags] = useState<FeatureFlags>(initialFlags);
 
-  const isEnabled = useCallback((flag: string): boolean => {
-    return flags[flag] ?? false;
-  }, [flags]);
+  const isEnabled = useCallback(
+    (flag: string): boolean => {
+      return flags[flag] ?? false;
+    },
+    [flags]
+  );
 
   const setFlag = useCallback((flag: string, value: boolean) => {
     setFlags((prev) => ({ ...prev, [flag]: value }));

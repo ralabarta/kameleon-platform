@@ -1,10 +1,12 @@
 /**
  * Test utilities for @org/auth-ui
  */
-import React, { ReactElement } from 'react';
-import { render, RenderOptions } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from '@org/auth-client';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { RenderOptions } from '@testing-library/react';
+import { render } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import React from 'react';
 
 /**
  * Create a test QueryClient with disabled retries and cache
@@ -14,7 +16,7 @@ export function createTestQueryClient() {
     defaultOptions: {
       queries: {
         retry: false,
-        cacheTime: 0,
+        gcTime: 0, // renamed from cacheTime in react-query v5
         staleTime: 0,
       },
       mutations: {
@@ -36,9 +38,7 @@ export function AllTheProviders({ children }: AllTheProvidersProps) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider apiConfig={{ baseUrl: '/api/auth' }}>
-        {children}
-      </AuthProvider>
+      <AuthProvider apiConfig={{ baseUrl: '/api/auth' }}>{children}</AuthProvider>
     </QueryClientProvider>
   );
 }
@@ -49,7 +49,7 @@ export function AllTheProviders({ children }: AllTheProvidersProps) {
 export function renderWithProviders(
   ui: ReactElement,
   options?: Omit<RenderOptions, 'wrapper'>
-) {
+): ReturnType<typeof render> {
   return render(ui, { wrapper: AllTheProviders, ...options });
 }
 
