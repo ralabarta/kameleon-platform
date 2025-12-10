@@ -5,6 +5,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { z } from 'zod';
+
 import {
   emailSchema,
   passwordSchema,
@@ -72,9 +74,7 @@ describe('Zod Schemas', () => {
     });
 
     it('should reject too short password', () => {
-      expect(() => passwordSchema.parse('Test1')).toThrow(
-        'Password must be at least 8 characters'
-      );
+      expect(() => passwordSchema.parse('Test1')).toThrow('Password must be at least 8 characters');
     });
 
     it('should reject too long password', () => {
@@ -496,14 +496,13 @@ describe('Zod Schemas', () => {
       const data = {
         roles: [],
       };
-      expect(() => adminUpdateUserSchema.parse(data)).toThrow(
-        'At least one role is required'
-      );
+      expect(() => adminUpdateUserSchema.parse(data)).toThrow('At least one role is required');
     });
 
     it('should reject invalid role in array', () => {
-      const data = {
-        roles: ['invalid'] as any,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const data: any = {
+        roles: ['invalid'],
       };
       expect(() => adminUpdateUserSchema.parse(data)).toThrow();
     });
