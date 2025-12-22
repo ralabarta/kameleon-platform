@@ -24,10 +24,10 @@
     "db:studio": "prisma studio"
   },
   "dependencies": {
-    "@prisma/client": "^5.7.1"
+    "@prisma/client": "^7.2.0"
   },
   "devDependencies": {
-    "prisma": "^5.7.1",
+    "prisma": "^7.2.0",
     "tsup": "^8.0.1",
     "typescript": "^5.3.3"
   },
