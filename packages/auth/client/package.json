@@ -26,13 +26,13 @@
     "@org/types": "workspace:*",
     "@org/auth-types": "workspace:*",
     "@org/api-client": "workspace:*",
-    "@tanstack/react-query": "^5.17.0"
+    "@tanstack/react-query": "^5.90.14"
   },
   "devDependencies": {
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
     "tsup": "^8.0.1",
     "typescript": "^5.3.3",
     "vitest": "^1.2.0"
