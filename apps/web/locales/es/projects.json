@@ -1,0 +1,383 @@
+{
+  "title": "Proyectos",
+  "subtitle": "Gestiona tus proyectos y elementos de trabajo",
+  "create": "Nuevo Proyecto",
+  "search": "Buscar proyectos...",
+  "membersCount": "miembros",
+  "createWorkItem": "Nueva Tarea",
+
+  "filters": {
+    "title": "Filtros",
+    "search": "Buscar",
+    "searchPlaceholder": "Buscar proyectos...",
+    "includeArchived": "Mostrar proyectos archivados",
+    "viewArchived": "Ver Archivados",
+    "dateRange": "Rango de Fechas",
+    "to": "hasta",
+    "clear": "Limpiar Filtros"
+  },
+  "sort": {
+    "newest": "Más Recientes",
+    "oldest": "Más Antiguos",
+    "name": "Nombre (A-Z)",
+    "lastAccessed": "Último Acceso"
+  },
+  "sections": {
+    "recent": "Accedidos Recientemente",
+    "pinned": "Proyectos Fijados",
+    "all": "Todos los Proyectos"
+  },
+  "view": {
+    "grid": "Vista cuadrícula",
+    "list": "Vista lista",
+    "aiMagic": "Proyecto Mágico IA",
+    "manual": "Crear Proyecto"
+  },
+
+  "empty": {
+    "title": "Sin proyectos todavía",
+    "description": "Crea tu primer proyecto para comenzar."
+  },
+
+  "status": {
+    "archived": "Archivado"
+  },
+
+  "stats": {
+    "items": "elementos",
+    "tasks": "tareas",
+    "completed": "completadas",
+    "overdue": "vencidas"
+  },
+
+  "actions": {
+    "title": "Acciones",
+    "view": "Ver",
+    "edit": "Editar",
+    "duplicate": "Duplicar",
+    "changeColor": "Cambiar Color",
+    "archive": "Archivar",
+    "restore": "Restaurar",
+    "delete": "Eliminar",
+    "openDashboard": "Abrir Panel"
+  },
+
+  "pagination": {
+    "showing": "Mostrando {start} - {end} de {total}",
+    "page": "Página {current} de {total}"
+  },
+
+  "form": {
+    "titleCreate": "Crear Proyecto",
+    "titleEdit": "Editar Proyecto",
+    "name": "Nombre del Proyecto",
+    "namePlaceholder": "Ingresa nombre del proyecto",
+    "codePrefix": "Prefijo de Código",
+    "codePrefixHint": "2-10 letras, usado para claves de elementos (ej., PROY-123)",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Breve descripción del proyecto",
+    "currency": "Moneda",
+    "timezone": "Zona Horaria",
+    "startDate": "Fecha de Inicio",
+    "endDate": "Fecha de Fin",
+    "cancel": "Cancelar",
+    "create": "Crear",
+    "save": "Guardar Cambios",
+    "errors": {
+      "nameRequired": "El nombre del proyecto es requerido",
+      "codePrefixRequired": "El prefijo de código es requerido",
+      "codePrefixFormat": "El prefijo debe ser 2-10 letras únicamente",
+      "codePrefixExists": "Este prefijo de código ya está en uso"
+    }
+  },
+
+  "notFound": {
+    "title": "Proyecto no encontrado",
+    "description": "El proyecto que buscas no existe o no tienes acceso.",
+    "backToList": "Volver a proyectos"
+  },
+
+  "tabs": {
+    "board": "Tablero",
+    "list": "Lista",
+    "time": "Tiempo",
+    "financials": "Finanzas",
+    "settings": "Configuración",
+    "details": "Detalles",
+    "tasks": "Tareas",
+    "activity": "Actividad"
+  },
+
+  "board": {
+    "title": "Tablero Kanban",
+    "description": "Arrastra y suelta elementos de trabajo entre columnas para actualizar su estado.",
+    "addColumn": "Agregar Columna",
+    "createInState": "Crear elemento de trabajo en este estado",
+    "columnName": "Nombre de Columna",
+    "columnNamePlaceholder": "ej., Revisión, Pruebas",
+    "columnCategory": "Categoría",
+    "categoryOpen": "Abierto",
+    "categoryInProgress": "En Progreso",
+    "categoryDone": "Terminado",
+    "categoryCancelled": "Cancelado",
+    "transitionSuccess": "Estado actualizado",
+    "transitionError": "Error al actualizar estado",
+    "invalidTransition": "Transición no válida",
+    "invalidTransitionHint": "{from} → {to} no está permitido. Abre Configuración del Workflow y haz clic en 'Generar Transiciones' para corregir."
+  },
+
+  "list": {
+    "search": "Buscar elementos...",
+    "empty": "Sin elementos de trabajo",
+    "emptyDescription": "Crea elementos de trabajo para rastrear tareas, errores y funcionalidades.",
+    "noResults": "No hay elementos que coincidan con los filtros",
+    "key": "Clave",
+    "title": "Título",
+    "type": "Tipo",
+    "state": "Estado",
+    "assignee": "Asignado",
+    "of": "de",
+    "items": "elementos",
+    "archived": "Archivado",
+    "archiveSuccess": "Elemento de trabajo archivado",
+    "archiveError": "Error al archivar elemento",
+    "restoreSuccess": "Elemento de trabajo restaurado",
+    "restoreError": "Error al restaurar elemento",
+    "stats": {
+      "total": "Total",
+      "completed": "Completados",
+      "inProgress": "En Progreso",
+      "open": "Abiertos"
+    },
+    "filters": {
+      "title": "Filtros",
+      "clear": "Limpiar",
+      "type": "Tipo",
+      "allTypes": "Todos los Tipos",
+      "state": "Estado",
+      "allStates": "Todos los Estados",
+      "priority": "Prioridad",
+      "allPriorities": "Todas las Prioridades",
+      "assignee": "Asignado",
+      "allAssignees": "Todos",
+      "unassigned": "Sin Asignar",
+      "showArchived": "Mostrar Archivados",
+      "includingArchived": "incluyendo archivados"
+    }
+  },
+
+  "workItem": {
+    "title": "Título",
+    "titlePlaceholder": "¿Qué necesita hacerse?",
+    "type": "Tipo",
+    "selectType": "Seleccionar tipo",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Agrega una descripción detallada...",
+    "priority": "Prioridad",
+    "estimate": "Estimación (min)",
+    "create": "Crear Elemento",
+    "edit": "Editar Elemento",
+    "reporter": "Reportador",
+    "logged": "Tiempo Registrado",
+    "created": "Creado",
+    "updated": "Actualizado",
+    "subtasks": "Subtareas",
+    "comments": "Comentarios",
+    "attachments": "Adjuntos",
+    "notFound": "Elemento no encontrado",
+    "noActivity": "Sin actividad aún",
+    "container": "Contenedor",
+    "selectContainer": "Seleccionar contenedor",
+    "noContainer": "Sin contenedor",
+    "assignee": "Asignado",
+    "unassigned": "Sin asignar",
+    "createSuccess": "Elemento de trabajo creado exitosamente",
+    "createError": "Error al crear elemento de trabajo",
+    "updateSuccess": "Elemento de trabajo actualizado exitosamente",
+    "updateError": "Error al actualizar elemento de trabajo",
+    "dueDate": "Fecha de Vencimiento"
+  },
+
+  "priority": {
+    "lowest": "Mínima",
+    "low": "Baja",
+    "medium": "Media",
+    "high": "Alta",
+    "highest": "Más Alta",
+    "critical": "Crítica"
+  },
+
+  "tasks": {
+    "progress": "Progreso",
+    "addPlaceholder": "Agregar una subtarea..."
+  },
+
+  "time": {
+    "totalApproved": "Total Aprobado",
+    "pendingApproval": "Pendiente de Aprobación",
+    "contributors": "Colaboradores",
+    "totalLogged": "total registrado",
+    "empty": "Sin registros de tiempo aún",
+    "logged": "Registrado",
+    "of": "de",
+    "noResults": "No hay entradas que coincidan con los filtros",
+    "stats": {
+      "totalLogged": "Total Registrado",
+      "approved": "Aprobado",
+      "pending": "Pendiente de Aprobación",
+      "contributors": "Colaboradores",
+      "entries": "entradas",
+      "ofTotal": "del total",
+      "drafts": "borradores"
+    },
+    "filters": {
+      "title": "Filtros",
+      "clear": "Limpiar",
+      "dateFrom": "Desde",
+      "dateTo": "Hasta",
+      "status": "Estado",
+      "user": "Usuario",
+      "search": "Buscar",
+      "searchPlaceholder": "Buscar en descripción...",
+      "allStatuses": "Todos los Estados",
+      "allUsers": "Todos los Usuarios"
+    }
+  },
+
+  "timeEntry": {
+    "log": "Registrar Tiempo",
+    "edit": "Editar Registro de Tiempo",
+    "date": "Fecha",
+    "duration": "Duración",
+    "hours": "horas",
+    "minutes": "minutos",
+    "description": "Descripción",
+    "descriptionPlaceholder": "¿En qué trabajaste?",
+    "billable": "Facturable",
+    "status": "Estado",
+    "submit": "Enviar",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "user": "Usuario",
+    "selectUser": "Seleccionar usuario",
+    "success": "Tiempo registrado exitosamente",
+    "error": "Error al registrar tiempo",
+    "updateSuccess": "Registro de tiempo actualizado",
+    "updateError": "Error al actualizar registro de tiempo",
+    "deleteSuccess": "Registro de tiempo eliminado",
+    "deleteError": "Error al eliminar registro de tiempo",
+    "submitSuccess": "Registro enviado para aprobación",
+    "submitError": "Error al enviar registro de tiempo",
+    "approveSuccess": "Registro de tiempo aprobado",
+    "approveError": "Error al aprobar registro de tiempo",
+    "rejectSuccess": "Registro de tiempo rechazado",
+    "rejectError": "Error al rechazar registro de tiempo",
+    "confirmDelete": "¿Eliminar Registro de Tiempo?",
+    "confirmDeleteDescription": "Esta acción no se puede deshacer. El registro de tiempo será eliminado permanentemente.",
+    "cannotEditStatus": "Este registro no puede ser editado en su estado actual.",
+    "statuses": {
+      "draft": "Borrador",
+      "submitted": "Pendiente",
+      "approved": "Aprobado",
+      "rejected": "Rechazado",
+      "locked": "Bloqueado"
+    }
+  },
+
+  "financials": {
+    "budget": "Presupuesto",
+    "planned": "Planificado",
+    "actual": "Real",
+    "profit": "Ganancia",
+    "entries": "Entradas Financieras"
+  },
+
+  "financial": {
+    "addEntry": "Agregar Entrada",
+    "direction": "Dirección",
+    "expense": "Gasto",
+    "revenue": "Ingreso",
+    "bucket": "Categoría",
+    "committed": "Comprometido",
+    "amount": "Monto",
+    "date": "Fecha",
+    "category": "Categoría",
+    "selectCategory": "Seleccionar categoría",
+    "noCategories": "Sin categorías disponibles",
+    "vendor": "Proveedor",
+    "vendorPlaceholder": "Nombre del proveedor",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Descripción de esta entrada",
+    "noData": "Sin datos financieros aún",
+    "remaining": "Restante",
+    "budgetProgress": "Progreso del Presupuesto",
+    "underBudget": "Bajo presupuesto",
+    "overBudget": "Sobre presupuesto"
+  },
+
+  "container": {
+    "create": "Crear Contenedor",
+    "edit": "Editar Contenedor",
+    "type": "Tipo",
+    "name": "Nombre",
+    "namePlaceholder": "Nombre del contenedor",
+    "parent": "Contenedor Padre",
+    "noParent": "Ninguno (Raíz)",
+    "startDate": "Fecha de Inicio",
+    "endDate": "Fecha de Fin",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Descripción opcional"
+  },
+
+  "settings": {
+    "general": "Configuración General",
+    "name": "Nombre del Proyecto",
+    "description": "Descripción",
+    "codePrefix": "Prefijo de Código",
+    "currency": "Moneda",
+    "timezone": "Zona Horaria",
+    "selectCurrency": "Seleccionar moneda",
+    "selectTimezone": "Seleccionar zona horaria",
+    "updateSuccess": "Configuración del proyecto actualizada",
+    "updateError": "Error al actualizar el proyecto"
+  },
+
+  "members": {
+    "title": "Miembros del Proyecto",
+    "description": "Gestiona quién tiene acceso a este proyecto.",
+    "selectUser": "Selecciona un usuario para agregar",
+    "noAvailableUsers": "Todos los usuarios ya son miembros",
+    "empty": "Sin miembros aún",
+    "addSuccess": "Miembro agregado exitosamente",
+    "addError": "Error al agregar miembro",
+    "removeSuccess": "Miembro eliminado exitosamente",
+    "removeError": "Error al eliminar miembro"
+  },
+
+  "workflow": {
+    "title": "Configuración del Workflow",
+    "description": "Configura los estados del workflow y las transiciones permitidas.",
+    "states": "Estados",
+    "transitions": "Transiciones",
+    "addState": "Agregar Estado",
+    "stateName": "Nombre del Estado",
+    "stateCategory": "Categoría",
+    "deleteState": "Eliminar Estado",
+    "deleteStateConfirm": "¿Estás seguro? Los work items deben moverse primero.",
+    "noStates": "Sin estados configurados",
+    "generateTransitions": "Generar Todas las Transiciones",
+    "generateTransitionsHint": "Crear transiciones bidireccionales entre todos los estados",
+    "syncTransitions": "Sincronizar Transiciones",
+    "syncSuccess": "Transiciones sincronizadas",
+    "transitionFrom": "Desde",
+    "transitionTo": "Hasta",
+    "noTransitions": "Sin transiciones configuradas",
+    "deleteTransition": "Eliminar Transición",
+    "reorderHint": "Arrastra los estados para reordenar columnas",
+    "stateAdded": "Estado agregado exitosamente",
+    "stateDeleted": "Estado eliminado",
+    "stateUpdated": "Estado actualizado exitosamente",
+    "stateError": "Error al actualizar estado",
+    "editState": "Editar Estado"
+  }
+}

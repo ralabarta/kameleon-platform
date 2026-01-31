@@ -1,0 +1,61 @@
+{
+  "title": "Settings",
+  "general": {
+    "title": "General Settings",
+    "description": "Manage your tenant's general configuration",
+    "tenantName": "Tenant Name",
+    "tenantSlug": "Tenant Slug",
+    "timezone": "Timezone",
+    "dateFormat": "Date Format",
+    "timeFormat": "Time Format"
+  },
+  "branding": {
+    "title": "Branding",
+    "description": "Customize your tenant's appearance",
+    "logos": "Logos & Icons",
+    "logo": "Logo",
+    "favicon": "Favicon",
+    "colors": "Colors",
+    "primaryColor": "Primary Color",
+    "secondaryColor": "Secondary Color",
+    "preview": "Preview",
+    "uploadLogo": "Upload Logo",
+    "uploadFavicon": "Upload Favicon",
+    "colorPicker": "Choose a color"
+  },
+  "groups": {
+    "title": "User Groups",
+    "description": "Manage user groups and role assignments",
+    "createGroup": "Create Group",
+    "editGroup": "Edit Group",
+    "deleteGroup": "Delete Group",
+    "groupName": "Group Name",
+    "groupColor": "Group Color",
+    "members": "Members",
+    "roles": "Roles",
+    "addMembers": "Add Members",
+    "addRoles": "Add Roles",
+    "noGroups": "No groups found",
+    "createFirst": "Create your first user group"
+  },
+  "preferences": {
+    "title": "Preferences",
+    "description": "Manage your personal preferences",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "language": "Language",
+    "notifications": "Notifications",
+    "emailNotifications": "Email Notifications",
+    "pushNotifications": "Push Notifications",
+    "display": "Display",
+    "compactMode": "Compact Mode",
+    "sidebarOpen": "Sidebar Open"
+  },
+  "roles": "Roles",
+  "modules": "Modules",
+  "audit": "Audit Logs",
+  "subscription": "Subscription"
+}

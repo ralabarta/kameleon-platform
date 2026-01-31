@@ -1,0 +1,638 @@
+{
+  "yes": "Sí",
+  "no": "No",
+  "title": "SuperAdmin",
+  "nav": {
+    "dashboard": "Panel",
+    "tenants": "Tenants",
+    "users": "Usuarios",
+    "rolesPermissions": "Roles y Permisos",
+    "plans": "Planes",
+    "modules": "Módulos",
+    "masterData": "Datos Maestros",
+    "logs": "Logs de Plataforma",
+    "settings": "Configuración",
+    "backToDashboard": "Volver al Panel",
+    "logout": "Cerrar sesión",
+    "platformManagement": "Gestión de Plataforma",
+    "globalAdministration": "Administración Global"
+  },
+  "dashboard": {
+    "title": "Panel de la Plataforma",
+    "description": "Visión general y métricas clave de la plataforma",
+    "totalTenants": "Total de Tenants",
+    "totalUsers": "Total de Usuarios",
+    "activeSubscriptions": "Suscripciones Activas",
+    "activeMemberships": "Membresías Activas",
+    "estimatedMRR": "MRR Estimado",
+    "planDistribution": "Distribución de Planes",
+    "recentActivity": "Actividad Reciente",
+    "viewAll": "Ver todo",
+    "noActivity": "Sin actividad reciente",
+    "quickActions": "Acciones Rápidas",
+    "maintenanceModeActive": "Modo Mantenimiento Activo",
+    "maintenanceModeDescription": "La plataforma está actualmente en modo mantenimiento. Los usuarios pueden experimentar acceso limitado.",
+    "manageSettings": "Gestionar",
+    "actions": {
+      "manageTenants": "Gestionar Tenants",
+      "manageTenantsDesc": "Crear, editar o eliminar tenants",
+      "manageUsers": "Gestionar Usuarios",
+      "manageUsersDesc": "Ver y gestionar todos los usuarios",
+      "manageRoles": "Roles y Permisos",
+      "manageRolesDesc": "Configurar roles y grupos de usuarios",
+      "manageModules": "Gestionar Módulos",
+      "manageModulesDesc": "Habilitar o deshabilitar módulos",
+      "viewLogs": "Ver Registros de Auditoría",
+      "viewLogsDesc": "Revisar logs de actividad",
+      "platformSettings": "Configuración de Plataforma",
+      "platformSettingsDesc": "Configurar ajustes globales"
+    }
+  },
+  "tenants": {
+    "title": "Tenants",
+    "description": "Gestionar todas las organizaciones de la plataforma",
+    "create": "Crear Tenant",
+    "createTenant": "Crear Tenant",
+    "editTenant": "Editar Tenant",
+    "deleteTenant": "Eliminar Tenant",
+    "empty": "No hay tenants",
+    "createFirst": "Crea tu primer tenant para comenzar",
+    "search": "Buscar por nombre o slug...",
+    "refresh": "Actualizar",
+    "filters": {
+      "title": "Filtros",
+      "all": "Todos los estados",
+      "allPlans": "Todos los planes",
+      "active": "Solo activos",
+      "deactivated": "Solo desactivados",
+      "archived": "Solo archivados",
+      "clearFilters": "Limpiar filtros",
+      "showInactive": "Mostrar inactivos"
+    },
+    "table": {
+      "name": "Nombre",
+      "slug": "Slug",
+      "plan": "Plan",
+      "status": "Estado",
+      "members": "Miembros",
+      "createdAt": "Creado",
+      "actions": "Acciones"
+    },
+    "actions": {
+      "view": "Ver Detalles",
+      "edit": "Editar",
+      "activate": "Activar",
+      "deactivate": "Desactivar",
+      "archive": "Archivar",
+      "unarchive": "Desarchivar",
+      "delete": "Eliminar",
+      "deleted": "Tenant eliminado correctamente",
+      "statusChanged": "Estado del tenant actualizado correctamente"
+    },
+    "status": {
+      "active": "Activo",
+      "deactivated": "Desactivado",
+      "archived": "Archivado"
+    },
+    "filter": {
+      "showActive": "Mostrar Solo Activos",
+      "showingAll": "Mostrando Todos los Tenants"
+    },
+    "confirm": {
+      "deleteTitle": "Eliminar Tenant",
+      "deleteMessage": "¿Estás seguro de que quieres eliminar este tenant? Esta acción no se puede deshacer y todos los datos se perderán permanentemente.",
+      "deactivateTitle": "Desactivar Tenant",
+      "deactivateMessage": "Esto impedirá que todos los usuarios accedan a este tenant. Puedes reactivarlo más tarde.",
+      "archiveTitle": "Archivar Tenant",
+      "archiveMessage": "Esto archivará el tenant y lo hará de solo lectura. Los usuarios no podrán acceder.",
+      "activateTitle": "Activar Tenant",
+      "activateMessage": "Esto reactivará el tenant y permitirá a los usuarios acceder nuevamente.",
+      "unarchiveTitle": "Desarchivar Tenant",
+      "unarchiveMessage": "Esto desarchivará el tenant y restaurará el acceso completo."
+    },
+    "details": {
+      "basicInfo": "Información Básica",
+      "tenantName": "Nombre del Tenant",
+      "createdAt": "Fecha de Creación",
+      "adminInfo": "Información del Administrador",
+      "adminName": "Nombre del Admin",
+      "adminEmail": "Email del Admin",
+      "subscription": "Suscripción",
+      "plan": "Plan Actual",
+      "noPlan": "Sin Plan",
+      "members": "Miembros",
+      "users": "usuarios",
+      "security": "Configuración de Seguridad",
+      "mfaRequired": "MFA Requerido",
+      "mfaEnforced": "MFA Obligatorio",
+      "admins": "Administradores",
+      "enabledModules": "Módulos Habilitados",
+      "status": "Estado",
+      "archivedOn": "Archivado el",
+      "noAdmin": "Sin administrador",
+      "membersAndInvitations": "Miembros e Invitaciones",
+      "deleteMembership": "Eliminar membresía",
+      "confirmDeleteMembership": "Eliminar Membresía",
+      "confirmDeleteInvitation": "¿Estás seguro de eliminar la invitación para {user}? Esto eliminará permanentemente la invitación pendiente.",
+      "confirmDeleteActive": "¿Estás seguro de eliminar permanentemente la membresía de {user}? Esta acción no se puede deshacer.",
+      "deleteButton": "Eliminar Permanentemente"
+    },
+    "dialog": {
+      "createTitle": "Crear Nuevo Tenant",
+      "editTitle": "Editar Tenant",
+      "tenantName": "Nombre del Tenant",
+      "tenantSlug": "Slug del Tenant",
+      "adminName": "Nombre del Admin",
+      "adminEmail": "Email del Admin",
+      "adminPassword": "Contraseña del Admin",
+      "adminAccount": "Cuenta de Admin",
+      "plan": "Plan de Suscripción",
+      "selectPlan": "Selecciona un plan",
+      "cancel": "Cancelar",
+      "create": "Crear Tenant",
+      "save": "Guardar Cambios",
+      "saving": "Guardando...",
+      "close": "Cerrar",
+      "edit": "Editar Tenant",
+      "slugHint": "Solo letras minúsculas, números y guiones",
+      "passwordHint": "Mínimo 8 caracteres",
+      "mfaRequired": "Requerir MFA",
+      "mfaEnforced": "Obligar MFA",
+      "mfaRequiredHint": "Los usuarios serán solicitados para configurar MFA",
+      "mfaEnforcedHint": "Los usuarios deben tener MFA habilitado para acceder",
+      "leaveEmptyToKeep": "Dejar vacío para mantener valor actual",
+      "keepCurrentPlan": "Mantener plan actual"
+    },
+    "toast": {
+      "created": "Tenant creado correctamente",
+      "updated": "Tenant actualizado correctamente",
+      "membershipDeleted": "Membresía eliminada correctamente"
+    }
+  },
+  "users": {
+    "title": "Usuarios",
+    "description": "Gestionar todos los usuarios de la plataforma",
+    "refresh": "Actualizar",
+    "search": "Buscar por nombre o email...",
+    "noUsers": "No se encontraron usuarios",
+    "filters": {
+      "title": "Filtros",
+      "all": "Todos",
+      "superAdminOnly": "Solo SuperAdmins",
+      "regularUsersOnly": "Solo usuarios regulares",
+      "mfaEnabled": "MFA habilitado",
+      "mfaDisabled": "MFA deshabilitado",
+      "withMemberships": "Con membresías",
+      "noMemberships": "Sin membresías",
+      "byTenant": "Por tenant",
+      "selectTenant": "Seleccionar tenant",
+      "clearFilters": "Limpiar filtros",
+      "activeFilters": "Filtros activos"
+    },
+    "table": {
+      "user": "Usuario",
+      "memberships": "Membresías",
+      "status": "Estado",
+      "created": "Creado",
+      "actions": "Acciones"
+    },
+    "status": {
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "pending": "Pendiente",
+      "mfaEnabled": "MFA Habilitado",
+      "mfaDisabled": "MFA Deshabilitado"
+    },
+    "actions": {
+      "view": "Ver Detalles",
+      "edit": "Editar",
+      "activate": "Activar",
+      "deactivate": "Desactivar",
+      "assignTenant": "Asignar a Tenant",
+      "manageMemberships": "Gestionar Membresías",
+      "delete": "Eliminar Usuario"
+    },
+    "confirm": {
+      "deleteMessage": "¿Estás seguro de que quieres eliminar permanentemente este usuario? Esta acción no se puede deshacer y todos sus datos serán eliminados."
+    },
+    "details": {
+      "title": "Detalles del Usuario",
+      "basicInfo": "Información Básica",
+      "name": "Nombre",
+      "email": "Email",
+      "status": "Estado",
+      "created": "Creado",
+      "updated": "Última Actualización",
+      "security": "Seguridad",
+      "mfaStatus": "Estado MFA",
+      "superAdmin": "SuperAdmin",
+      "memberships": "Membresías de Tenants",
+      "noMemberships": "Sin membresías",
+      "tenant": "Tenant",
+      "role": "Rol"
+    },
+    "dialog": {
+      "editTitle": "Editar Usuario",
+      "name": "Nombre",
+      "email": "Email",
+      "isSuperAdmin": "Privilegios de SuperAdmin",
+      "isSuperAdminHint": "Otorgar acceso administrativo a toda la plataforma",
+      "cancel": "Cancelar",
+      "save": "Guardar Cambios",
+      "saving": "Guardando..."
+    },
+    "membership": {
+      "title": "Gestionar Membresías",
+      "addToTenant": "Agregar a Tenant",
+      "selectTenant": "Seleccionar un tenant",
+      "selectRole": "Seleccionar un rol",
+      "add": "Agregar",
+      "remove": "Quitar",
+      "changeRole": "Cambiar Rol",
+      "confirmRemove": "Quitar del Tenant",
+      "confirmRemoveMessage": "¿Estás seguro de quitar este usuario de {tenant}?",
+      "confirmDelete": "Eliminar Membresía",
+      "confirmDeleteInvitation": "¿Estás seguro de eliminar la invitación a {tenant}? Esto eliminará permanentemente la invitación pendiente.",
+      "confirmDeleteActive": "¿Estás seguro de eliminar permanentemente esta membresía de {tenant}? Esta acción no se puede deshacer.",
+      "deletePermanently": "Eliminar Permanentemente",
+      "deactivate": "Desactivar (eliminación suave)",
+      "delete": "Eliminar (permanente)"
+    },
+    "toast": {
+      "updated": "Usuario actualizado correctamente",
+      "activated": "Usuario activado",
+      "deactivated": "Usuario desactivado",
+      "membershipAdded": "Usuario agregado al tenant",
+      "membershipRemoved": "Usuario quitado del tenant",
+      "membershipDeleted": "Membresía eliminada correctamente",
+      "roleUpdated": "Rol actualizado",
+      "deleted": "Usuario eliminado correctamente"
+    },
+    "invite": {
+      "button": "Invitar Usuario",
+      "title": "Invitar Usuario a Tenant",
+      "tenant": "Tenant",
+      "selectTenant": "Seleccionar un tenant",
+      "selectTenantRequired": "Por favor selecciona un tenant",
+      "email": "Email",
+      "name": "Nombre",
+      "role": "Rol",
+      "optional": "opcional",
+      "defaultRole": "Usar rol por defecto",
+      "infoMessage": "Si el usuario no existe, se creará una nueva cuenta. El usuario recibirá un email de invitación para establecer su contraseña y acceder al tenant.",
+      "sendInvitation": "Enviar Invitación",
+      "successNewUser": "¡Invitación enviada! Nueva cuenta de usuario creada.",
+      "successExisting": "Invitación enviada al usuario existente."
+    }
+  },
+  "plans": {
+    "title": "Planes de Suscripción",
+    "description": "Gestionar planes de suscripción para tu plataforma",
+    "create": "Crear Plan",
+    "createPlan": "Crear Plan",
+    "editPlan": "Editar Plan",
+    "deletePlan": "Eliminar Plan",
+    "empty": "No hay planes",
+    "createFirst": "Crea tu primer plan de suscripción",
+    "table": {
+      "name": "Nombre",
+      "key": "Clave",
+      "price": "Precio",
+      "limits": "Límites",
+      "status": "Estado",
+      "actions": "Acciones"
+    },
+    "dialog": {
+      "createTitle": "Crear Plan de Suscripción",
+      "editTitle": "Editar Plan de Suscripción",
+      "planName": "Nombre del Plan",
+      "planKey": "Clave del Plan",
+      "description": "Descripción",
+      "priceMonthly": "Precio Mensual",
+      "priceYearly": "Precio Anual",
+      "maxUsers": "Máx. Usuarios",
+      "maxProjects": "Máx. Proyectos",
+      "allowedModules": "Módulos Permitidos",
+      "isActive": "Activo",
+      "sortOrder": "Orden",
+      "cancel": "Cancelar",
+      "create": "Crear Plan",
+      "save": "Guardar Cambios",
+      "saving": "Guardando..."
+    }
+  },
+  "modules": {
+    "title": "Catálogo de Módulos",
+    "description": "Gestionar qué módulos están disponibles en cada plan de suscripción",
+    "availableModules": "Módulos Disponibles",
+    "planModuleMatrix": "Matriz Plan-Módulos",
+    "planModuleMatrixHint": "Configura qué módulos están incluidos en cada plan de suscripción",
+    "platformModules": "Módulos de Plataforma",
+    "platformModulesHint": "Habilitar o deshabilitar módulos a nivel de plataforma",
+    "platformStatus": "Estado a nivel de plataforma",
+    "maintenanceMessage": "Este módulo está temporalmente deshabilitado por mantenimiento",
+    "moduleUpdated": "Estado del módulo actualizado",
+    "reordered": "Módulos reordenados",
+    "switch": "Interruptor",
+    "coreAlwaysEnabled": "Los módulos core siempre están habilitados",
+    "clickToDisable": "Clic para deshabilitar este módulo",
+    "clickToEnable": "Clic para habilitar este módulo",
+    "table": {
+      "plan": "Plan",
+      "actions": "Acciones"
+    },
+    "actions": {
+      "edit": "Editar",
+      "save": "Guardar",
+      "saving": "Guardando...",
+      "cancel": "Cancelar"
+    },
+    "addModule": {
+      "button": "Agregar Módulo",
+      "comingSoon": "Agregar módulos personalizados estará disponible en una actualización futura"
+    },
+    "info": {
+      "title": "Cómo Funciona la Gestión de Módulos",
+      "coreModules": "siempre incluidos en todos los planes (no se pueden eliminar)",
+      "switchInfo": "Activa o desactiva la disponibilidad de un módulo en toda la plataforma",
+      "editPlan": "Haz clic para modificar qué módulos están incluidos en un plan",
+      "tenantAccess": "Los tenants solo verán los módulos que están incluidos en su plan de suscripción",
+      "immediateEffect": "Los cambios surten efecto inmediatamente para todos los tenants en ese plan",
+      "maintenanceInfo": "Los módulos en mantenimiento no están disponibles temporalmente para todos los tenants"
+    },
+    "warning": {
+      "title": "Nota Importante",
+      "description": "Deshabilitar un módulo lo ocultará inmediatamente de todos los tenants en toda la plataforma. Usa esta función para mantenimiento o para descontinuar módulos."
+    },
+    "errors": {
+      "moduleInMaintenance": "Este módulo está actualmente en mantenimiento y no puede ser modificado",
+      "cannotDisableCore": "Los módulos core no pueden ser deshabilitados porque son necesarios para el funcionamiento de la plataforma"
+    },
+    "status": {
+      "active": "Activo",
+      "beta": "Beta",
+      "deprecated": "Obsoleto",
+      "comingSoon": "Próximamente",
+      "planned": "Planificado",
+      "maintenance": "Mantenimiento"
+    },
+    "empty": {
+      "noPlans": "No se encontraron planes de suscripción.",
+      "createPlansFirst": "Crea planes en la sección de Planes primero."
+    },
+    "catalog": {
+      "core": {
+        "name": "Plataforma Principal",
+        "description": "Funciones esenciales incluyendo gestión de tenants, autenticación y RBAC"
+      },
+      "project-management": {
+        "name": "Gestión de Proyectos",
+        "description": "Crear y gestionar proyectos, tareas y colaboración en equipo"
+      },
+      "time-tracking": {
+        "name": "Control de Tiempo",
+        "description": "Registrar tiempo en tareas y proyectos con informes"
+      },
+      "invoicing": {
+        "name": "Facturación",
+        "description": "Crear facturas, gestionar cobros y seguimiento de pagos"
+      },
+      "crm": {
+        "name": "Relaciones con Clientes",
+        "description": "Gestionar clientes, leads y embudo de ventas"
+      },
+      "documents": {
+        "name": "Gestión Documental",
+        "description": "Almacenar, organizar y compartir documentos de forma segura"
+      },
+      "ai-features": {
+        "name": "Funciones IA",
+        "description": "Automatización, sugerencias y analítica potenciadas por IA"
+      },
+      "analytics": {
+        "name": "Analítica Avanzada",
+        "description": "Informes personalizados, dashboards y visualización de datos"
+      },
+      "contacts": {
+        "name": "Contactos",
+        "description": "Gestión centralizada de clientes y socios con etiquetas y notas"
+      }
+    }
+  },
+  "settings": {
+    "title": "Configuración de la Plataforma",
+    "description": "Configurar ajustes globales de la plataforma",
+    "save": "Guardar Configuración",
+    "saving": "Guardando...",
+    "unsavedChanges": "Tienes cambios sin guardar",
+    "saveChanges": "Guardar Cambios",
+    "general": {
+      "title": "General",
+      "platformName": "Nombre de la Plataforma",
+      "platformNameHint": "El nombre de tu plataforma mostrado globalmente",
+      "platformDescription": "Descripción de la Plataforma"
+    },
+    "seo": {
+      "title": "SEO",
+      "seoTitle": "Título SEO",
+      "seoTitleHint": "Título predeterminado para motores de búsqueda (máx. 60 caracteres)",
+      "seoDescription": "Descripción SEO",
+      "seoDescriptionHint": "Meta descripción predeterminada (máx. 160 caracteres)",
+      "faviconUrl": "URL del Favicon"
+    },
+    "localization": {
+      "title": "Localización",
+      "defaultLocale": "Idioma por Defecto",
+      "supportedLocales": "Idiomas Soportados",
+      "supportedLocalesHint": "Array JSON de códigos de idioma soportados, ej: [\"en\", \"es\", \"fr\"]"
+    },
+    "maintenance": {
+      "title": "Modo Mantenimiento",
+      "description": "Cuando está activo, todos los usuarios excepto SuperAdmins serán redirigidos a una página de mantenimiento.",
+      "modeLabel": "Mantenimiento de Plataforma",
+      "currentlyEnabled": "La plataforma está actualmente en modo mantenimiento",
+      "currentlyDisabled": "La plataforma está operando normalmente",
+      "active": "ACTIVO",
+      "enabled": "Modo mantenimiento activado",
+      "disabled": "Modo mantenimiento desactivado",
+      "warningTitle": "Importante",
+      "warningDescription": "Activar el modo mantenimiento redirigirá inmediatamente a todos los usuarios no-SuperAdmin a una página de mantenimiento. Asegúrate de planificar esto durante períodos de bajo tráfico.",
+      "confirmTitle": "¿Activar Modo Mantenimiento?",
+      "confirmDescription": "Esto redirigirá a todos los usuarios (excepto SuperAdmins) a la página de mantenimiento. ¿Estás seguro de continuar?",
+      "messageLabel": "Mensaje de Mantenimiento (opcional)",
+      "messagePlaceholder": "Estamos realizando mantenimiento programado...",
+      "defaultMessage": "Actualmente estamos realizando mantenimiento programado. Por favor vuelve pronto.",
+      "enableButton": "Activar Modo Mantenimiento"
+    },
+    "backup": {
+      "title": "Copias de Seguridad",
+      "description": "Crear y gestionar copias de seguridad de la base de datos",
+      "createBackup": "Crear Copia",
+      "createSuccess": "Copia de seguridad creada correctamente",
+      "deleteSuccess": "Copia eliminada",
+      "scheduleUpdated": "Programación actualizada",
+      "cleanupSuccess": "Limpieza completada",
+      "totalBackups": "Total de Copias",
+      "successful": "Exitosas",
+      "totalSize": "Tamaño Total",
+      "lastBackup": "Última Copia",
+      "schedule": "Programación",
+      "enableSchedule": "Habilitar copias automáticas",
+      "frequency": "Frecuencia",
+      "retention": "Período de Retención (días)",
+      "recentBackups": "Copias Recientes",
+      "noBackups": "Sin copias de seguridad",
+      "createFirst": "Haga clic en \"Crear Copia\" para crear su primera copia de seguridad"
+    }
+  },
+  "logs": {
+    "title": "Logs de la Plataforma",
+    "description": "Ver registros de auditoría de todos los tenants de la plataforma",
+    "filters": {
+      "tenant": "Tenant",
+      "allTenants": "Todos los tenants",
+      "action": "Acción",
+      "allActions": "Todas las acciones",
+      "entityType": "Tipo de Entidad",
+      "allTypes": "Todos los tipos",
+      "fromDate": "Desde",
+      "toDate": "Hasta",
+      "clearFilters": "Limpiar Filtros"
+    },
+    "table": {
+      "timestamp": "Fecha y Hora",
+      "tenant": "Tenant",
+      "action": "Acción",
+      "entity": "Entidad",
+      "user": "Usuario",
+      "details": "Detalles",
+      "system": "Sistema",
+      "viewChanges": "Ver cambios",
+      "before": "Antes",
+      "after": "Después"
+    },
+    "noLogs": "No se encontraron registros",
+    "loading": "Cargando...",
+    "pagination": {
+      "showing": "Mostrando",
+      "to": "a",
+      "of": "de",
+      "entries": "entradas",
+      "page": "Página"
+    }
+  },
+  "common": {
+    "view": "Ver",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "create": "Crear",
+    "saving": "Guardando...",
+    "loading": "Cargando...",
+    "noData": "No hay datos disponibles",
+    "confirmDelete": "¿Estás seguro de que quieres eliminar esto? Esta acción no se puede deshacer.",
+    "active": "Activo",
+    "inactive": "Inactivo"
+  },
+  "roles": {
+    "title": "Roles y Permisos",
+    "description": "Gestionar catálogo de permisos, roles y grupos de usuarios",
+    "tabs": {
+      "permissions": "Catálogo de Permisos",
+      "roles": "Gestión de Roles",
+      "groups": "Grupos de Usuarios"
+    },
+    "stats": {
+      "totalPermissions": "Total de Permisos",
+      "modules": "Módulos",
+      "totalRoles": "Total de Roles",
+      "activeTenants": "Tenants Activos"
+    },
+    "permissions": {
+      "filterByModule": "Filtrar por Módulo",
+      "allModules": "Todos los Módulos",
+      "supportedScopes": "Ámbitos soportados",
+      "usedIn": "Usado en",
+      "roles": "roles",
+      "usageAcrossTenants": "Uso en tenants",
+      "catalogNote": "Este catálogo muestra todos los permisos disponibles en la plataforma. Los administradores de cada tenant pueden crear roles y asignar estos permisos dentro de sus tenants."
+    },
+    "management": {
+      "selectTenant": "Seleccionar Tenant",
+      "chooseTenant": "Elegir un tenant...",
+      "selectTenantHint": "Selecciona un tenant para gestionar sus roles",
+      "rolesCount": "{count} Roles",
+      "createRole": "Crear Rol",
+      "editRole": "Editar Rol",
+      "deleteRole": "Eliminar Rol",
+      "roleName": "Nombre del Rol",
+      "roleDescription": "Descripción",
+      "permissions": "permisos",
+      "members": "miembros",
+      "systemRole": "Sistema",
+      "assignedPermissions": "Permisos Asignados",
+      "noPermissionsAssigned": "Sin permisos asignados",
+      "noRolesFound": "No se encontraron roles para este tenant",
+      "editPermissions": "Editar Permisos",
+      "selectPermissions": "Selecciona los permisos a asignar a este rol",
+      "permissionsSelected": "{count} permiso(s) seleccionado(s)",
+      "savePermissions": "Guardar Permisos",
+      "systemRoleCannotEdit": "Los roles de sistema no pueden modificarse",
+      "systemRoleCannotDelete": "Los roles de sistema no pueden eliminarse",
+      "roleHasMembers": "No se puede eliminar un rol con miembros activos"
+    }
+  },
+  "groups": {
+    "title": "Grupos de Usuarios",
+    "description": "Crear y gestionar grupos de usuarios para cualquier tenant",
+    "selectTenant": "Seleccionar Tenant",
+    "chooseTenant": "Elegir un tenant...",
+    "selectTenantHint": "Selecciona un tenant para gestionar sus grupos",
+    "groupsCount": "{count} Grupos",
+    "createGroup": "Crear Grupo",
+    "editGroup": "Editar Grupo",
+    "deleteGroup": "Eliminar Grupo",
+    "groupName": "Nombre del Grupo",
+    "groupDescription": "Descripción",
+    "color": "Color",
+    "members": "miembros",
+    "roles": "roles",
+    "noGroupsFound": "No se encontraron grupos",
+    "createGroupHint": "Crea un grupo para organizar usuarios",
+    "manageMembers": "Gestionar Miembros",
+    "manageRoles": "Gestionar Roles",
+    "addRemoveUsers": "Añadir o eliminar usuarios de este grupo",
+    "assignRolesToGrant": "Asignar roles para otorgar permisos a los miembros del grupo",
+    "currentMembers": "Miembros Actuales",
+    "noMembersYet": "Sin miembros todavía",
+    "addMembers": "Añadir Miembros",
+    "addMembersButton": "Añadir {count} Miembro(s)",
+    "assignedRoles": "Roles Asignados",
+    "noRolesAssigned": "Sin roles asignados todavía",
+    "addRoles": "Añadir Roles",
+    "assignRolesButton": "Asignar {count} Rol(es)",
+    "deleteConfirmMessage": "¿Estás seguro de que quieres eliminar \"{name}\"? Se eliminarán todas las asignaciones de miembros.",
+    "close": "Cerrar"
+  },
+  "masterdata": {
+    "description": "Gestionar datos de referencia de la plataforma y configuración de módulos",
+    "seedData": "Cargar Datos Iniciales",
+    "platformData": "Datos de Plataforma",
+    "moduleData": "Datos de Módulos",
+    "noModules": "No hay módulos con gestión de datos disponibles",
+    "countries": {
+      "title": "Países",
+      "description": "Gestionar países y regiones"
+    },
+    "currencies": {
+      "title": "Monedas",
+      "description": "Gestionar monedas y formatos de cambio"
+    },
+    "modules": {
+      "contacts": {
+        "description": "Gestionar todos los datos de contactos entre tenants"
+      }
+    }
+  }
+}

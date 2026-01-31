@@ -1,0 +1,61 @@
+{
+  "title": "Configuración",
+  "general": {
+    "title": "Configuración General",
+    "description": "Administre la configuración general de su tenant",
+    "tenantName": "Nombre del Tenant",
+    "tenantSlug": "Slug del Tenant",
+    "timezone": "Zona Horaria",
+    "dateFormat": "Formato de Fecha",
+    "timeFormat": "Formato de Hora"
+  },
+  "branding": {
+    "title": "Marca",
+    "description": "Personaliza la apariencia de tu organización",
+    "logos": "Logos e Iconos",
+    "logo": "Logo",
+    "favicon": "Favicon",
+    "colors": "Colores",
+    "primaryColor": "Color Primario",
+    "secondaryColor": "Color Secundario",
+    "preview": "Vista Previa",
+    "uploadLogo": "Subir Logo",
+    "uploadFavicon": "Subir Favicon",
+    "colorPicker": "Elige un color"
+  },
+  "groups": {
+    "title": "Grupos de Usuarios",
+    "description": "Administre grupos de usuarios y asignación de roles",
+    "createGroup": "Crear Grupo",
+    "editGroup": "Editar Grupo",
+    "deleteGroup": "Eliminar Grupo",
+    "groupName": "Nombre del Grupo",
+    "groupColor": "Color del Grupo",
+    "members": "Miembros",
+    "roles": "Roles",
+    "addMembers": "Agregar Miembros",
+    "addRoles": "Agregar Roles",
+    "noGroups": "No se encontraron grupos",
+    "createFirst": "Cree su primer grupo de usuarios"
+  },
+  "preferences": {
+    "title": "Preferencias",
+    "description": "Administre sus preferencias personales",
+    "appearance": "Apariencia",
+    "theme": "Tema",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "themeSystem": "Sistema",
+    "language": "Idioma",
+    "notifications": "Notificaciones",
+    "emailNotifications": "Notificaciones por Email",
+    "pushNotifications": "Notificaciones Push",
+    "display": "Visualización",
+    "compactMode": "Modo Compacto",
+    "sidebarOpen": "Barra Lateral Abierta"
+  },
+  "roles": "Roles",
+  "modules": "Módulos",
+  "audit": "Registros de Auditoría",
+  "subscription": "Suscripción"
+}

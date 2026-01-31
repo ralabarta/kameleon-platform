@@ -1,0 +1,26 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "outDir": "./dist",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@kameleon/db": ["../../packages/db/src"],
+      "@kameleon/platform-types": ["../../packages/platform-types/src"],
+      "@kameleon/platform-tenancy": ["../../packages/platform-tenancy/src"],
+      "@kameleon/platform-authz": ["../../packages/platform-authz/src"],
+      "@kameleon/platform-audit": ["../../packages/platform-audit/src"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    ".turbo",
+    "tests/**/*",
+    "src/routers/storage.ts",
+    "src/services/feature-flags.service.ts"
+  ]
+}

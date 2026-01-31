@@ -1,0 +1,382 @@
+{
+  "title": "Projects",
+  "subtitle": "Manage your projects and work items",
+  "create": "New Project",
+  "search": "Search projects...",
+  "membersCount": "members",
+  "createWorkItem": "New Work Item",
+
+  "filters": {
+    "title": "Filters",
+    "search": "Search",
+    "searchPlaceholder": "Search projects...",
+    "includeArchived": "Show archived projects",
+    "viewArchived": "View Archived",
+    "dateRange": "Date Range",
+    "to": "to",
+    "clear": "Clear Filters"
+  },
+  "sort": {
+    "newest": "Newest First",
+    "oldest": "Oldest First",
+    "name": "Name (A-Z)",
+    "lastAccessed": "Last Accessed"
+  },
+  "sections": {
+    "recent": "Recently Accessed",
+    "pinned": "Pinned Projects",
+    "all": "All Projects"
+  },
+  "view": {
+    "grid": "Grid view",
+    "list": "List view",
+    "aiMagic": "AI Magic Project",
+    "manual": "Create Project"
+  },
+
+  "empty": {
+    "title": "No projects yet",
+    "description": "Create your first project to get started."
+  },
+
+  "status": {
+    "archived": "Archived"
+  },
+
+  "stats": {
+    "items": "items",
+    "tasks": "tasks",
+    "completed": "completed",
+    "overdue": "overdue"
+  },
+
+  "actions": {
+    "title": "Actions",
+    "view": "View",
+    "edit": "Edit",
+    "duplicate": "Duplicate",
+    "changeColor": "Change Color",
+    "archive": "Archive",
+    "restore": "Restore",
+    "delete": "Delete",
+    "openDashboard": "Open Dashboard"
+  },
+
+  "pagination": {
+    "showing": "Showing {start} - {end} of {total}",
+    "page": "Page {current} of {total}"
+  },
+
+  "form": {
+    "titleCreate": "Create Project",
+    "titleEdit": "Edit Project",
+    "name": "Project Name",
+    "namePlaceholder": "Enter project name",
+    "codePrefix": "Code Prefix",
+    "codePrefixHint": "2-10 letters, used for work item keys (e.g., PROJ-123)",
+    "description": "Description",
+    "descriptionPlaceholder": "Brief project description",
+    "currency": "Currency",
+    "timezone": "Timezone",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "cancel": "Cancel",
+    "create": "Create",
+    "save": "Save Changes",
+    "errors": {
+      "nameRequired": "Project name is required",
+      "codePrefixRequired": "Code prefix is required",
+      "codePrefixFormat": "Code prefix must be 2-10 letters only",
+      "codePrefixExists": "This code prefix is already in use"
+    }
+  },
+
+  "notFound": {
+    "title": "Project not found",
+    "description": "The project you're looking for doesn't exist or you don't have access.",
+    "backToList": "Back to projects"
+  },
+
+  "tabs": {
+    "board": "Board",
+    "list": "List",
+    "time": "Time",
+    "financials": "Financials",
+    "settings": "Settings",
+    "details": "Details",
+    "tasks": "Tasks",
+    "activity": "Activity"
+  },
+
+  "board": {
+    "title": "Kanban Board",
+    "description": "Drag and drop work items between columns to update their status.",
+    "addColumn": "Add Column",
+    "createInState": "Create work item in this state",
+    "columnName": "Column Name",
+    "columnNamePlaceholder": "e.g., Review, Testing",
+    "columnCategory": "Category",
+    "categoryOpen": "Open",
+    "categoryInProgress": "In Progress",
+    "categoryDone": "Done",
+    "categoryCancelled": "Cancelled",
+    "transitionSuccess": "Status updated",
+    "transitionError": "Failed to update status",
+    "invalidTransition": "Invalid transition",
+    "invalidTransitionHint": "{from} → {to} is not allowed. Open Workflow Settings and click 'Generate Transitions' to fix."
+  },
+
+  "list": {
+    "search": "Search work items...",
+    "empty": "No work items",
+    "emptyDescription": "Create work items to track tasks, bugs, and features.",
+    "noResults": "No items match the current filters",
+    "key": "Key",
+    "title": "Title",
+    "type": "Type",
+    "state": "State",
+    "assignee": "Assignee",
+    "of": "of",
+    "items": "items",
+    "archived": "Archived",
+    "archiveSuccess": "Work item archived",
+    "archiveError": "Failed to archive work item",
+    "restoreSuccess": "Work item restored",
+    "restoreError": "Failed to restore work item",
+    "stats": {
+      "total": "Total Items",
+      "completed": "Completed",
+      "inProgress": "In Progress",
+      "open": "Open"
+    },
+    "filters": {
+      "title": "Filters",
+      "clear": "Clear",
+      "type": "Type",
+      "allTypes": "All Types",
+      "state": "State",
+      "allStates": "All States",
+      "priority": "Priority",
+      "allPriorities": "All Priorities",
+      "assignee": "Assignee",
+      "allAssignees": "All Assignees",
+      "unassigned": "Unassigned",
+      "showArchived": "Show Archived",
+      "includingArchived": "including archived"
+    }
+  },
+
+  "workItem": {
+    "title": "Title",
+    "titlePlaceholder": "What needs to be done?",
+    "type": "Type",
+    "selectType": "Select type",
+    "description": "Description",
+    "descriptionPlaceholder": "Add a detailed description...",
+    "priority": "Priority",
+    "estimate": "Estimate (min)",
+    "create": "Create Work Item",
+    "edit": "Edit Work Item",
+    "reporter": "Reporter",
+    "logged": "Logged Time",
+    "created": "Created",
+    "updated": "Updated",
+    "subtasks": "Subtasks",
+    "comments": "Comments",
+    "attachments": "Attachments",
+    "notFound": "Work item not found",
+    "noActivity": "No activity yet",
+    "container": "Container",
+    "selectContainer": "Select container",
+    "noContainer": "No container",
+    "assignee": "Assignee",
+    "unassigned": "Unassigned",
+    "createSuccess": "Work item created successfully",
+    "createError": "Failed to create work item",
+    "updateSuccess": "Work item updated successfully",
+    "updateError": "Failed to update work item",
+    "dueDate": "Due Date"
+  },
+
+  "priority": {
+    "lowest": "Lowest",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "critical": "Critical"
+  },
+
+  "tasks": {
+    "progress": "Progress",
+    "addPlaceholder": "Add a subtask..."
+  },
+
+  "time": {
+    "totalApproved": "Total Approved",
+    "pendingApproval": "Pending Approval",
+    "contributors": "Contributors",
+    "totalLogged": "total logged",
+    "empty": "No time entries yet",
+    "logged": "Logged",
+    "of": "of",
+    "noResults": "No entries match the filters",
+    "stats": {
+      "totalLogged": "Total Logged",
+      "approved": "Approved",
+      "pending": "Pending Approval",
+      "contributors": "Contributors",
+      "entries": "entries",
+      "ofTotal": "of total",
+      "drafts": "drafts"
+    },
+    "filters": {
+      "title": "Filters",
+      "clear": "Clear",
+      "dateFrom": "From",
+      "dateTo": "To",
+      "status": "Status",
+      "user": "User",
+      "search": "Search",
+      "searchPlaceholder": "Search description...",
+      "allStatuses": "All Statuses",
+      "allUsers": "All Users"
+    }
+  },
+
+  "timeEntry": {
+    "log": "Log Time",
+    "edit": "Edit Time Entry",
+    "date": "Date",
+    "duration": "Duration",
+    "hours": "hours",
+    "minutes": "minutes",
+    "description": "Description",
+    "descriptionPlaceholder": "What did you work on?",
+    "billable": "Billable",
+    "status": "Status",
+    "submit": "Submit",
+    "approve": "Approve",
+    "reject": "Reject",
+    "user": "User",
+    "selectUser": "Select user",
+    "success": "Time logged successfully",
+    "error": "Failed to log time",
+    "updateSuccess": "Time entry updated",
+    "updateError": "Failed to update time entry",
+    "deleteSuccess": "Time entry deleted",
+    "deleteError": "Failed to delete time entry",
+    "submitSuccess": "Time entry submitted for approval",
+    "submitError": "Failed to submit time entry",
+    "approveSuccess": "Time entry approved",
+    "approveError": "Failed to approve time entry",
+    "rejectSuccess": "Time entry rejected",
+    "rejectError": "Failed to reject time entry",
+    "confirmDelete": "Delete Time Entry?",
+    "confirmDeleteDescription": "This action cannot be undone. The time entry will be permanently removed.",
+    "cannotEditStatus": "This entry cannot be edited in its current status.",
+    "statuses": {
+      "draft": "Draft",
+      "submitted": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "locked": "Locked"
+    }
+  },
+
+  "financials": {
+    "budget": "Budget",
+    "planned": "Planned",
+    "actual": "Actual",
+    "profit": "Profit",
+    "entries": "Financial Entries"
+  },
+
+  "financial": {
+    "addEntry": "Add Entry",
+    "direction": "Direction",
+    "expense": "Expense",
+    "revenue": "Revenue",
+    "bucket": "Bucket",
+    "committed": "Committed",
+    "amount": "Amount",
+    "date": "Date",
+    "category": "Category",
+    "selectCategory": "Select category",
+    "noCategories": "No categories available",
+    "vendor": "Vendor",
+    "vendorPlaceholder": "Vendor name",
+    "description": "Description",
+    "descriptionPlaceholder": "Description of this entry",
+    "noData": "No financial data yet",
+    "remaining": "Remaining",
+    "budgetProgress": "Budget Progress",
+    "underBudget": "Under budget",
+    "overBudget": "Over budget"
+  },
+
+  "container": {
+    "create": "Create Container",
+    "edit": "Edit Container",
+    "type": "Type",
+    "name": "Name",
+    "namePlaceholder": "Container name",
+    "parent": "Parent Container",
+    "noParent": "None (Root)",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "description": "Description",
+    "descriptionPlaceholder": "Optional description"
+  },
+
+  "settings": {
+    "general": "General Settings",
+    "name": "Project Name",
+    "description": "Description",
+    "codePrefix": "Code Prefix",
+    "currency": "Currency",
+    "timezone": "Timezone",
+    "selectCurrency": "Select currency",
+    "selectTimezone": "Select timezone",
+    "updateSuccess": "Project settings updated",
+    "updateError": "Failed to update project"
+  },
+
+  "members": {
+    "title": "Project Members",
+    "description": "Manage who has access to this project.",
+    "selectUser": "Select a user to add",
+    "noAvailableUsers": "All users are already members",
+    "empty": "No members yet",
+    "addSuccess": "Member added successfully",
+    "addError": "Failed to add member",
+    "removeSuccess": "Member removed successfully",
+    "removeError": "Failed to remove member"
+  },
+
+  "workflow": {
+    "title": "Workflow Settings",
+    "description": "Configure workflow states and allowed transitions.",
+    "states": "States",
+    "transitions": "Transitions",
+    "addState": "Add State",
+    "stateName": "State Name",
+    "stateCategory": "Category",
+    "deleteState": "Delete State",
+    "deleteStateConfirm": "Are you sure? Work items must be moved first.",
+    "noStates": "No states configured",
+    "generateTransitions": "Generate All Transitions",
+    "generateTransitionsHint": "Create bidirectional transitions between all states",
+    "syncTransitions": "Sync Transitions",
+    "syncSuccess": "Transitions synchronized",
+    "transitionFrom": "From",
+    "transitionTo": "To",
+    "noTransitions": "No transitions configured",
+    "deleteTransition": "Delete Transition",
+    "reorderHint": "Drag states to reorder columns",
+    "stateAdded": "State added successfully",
+    "stateDeleted": "State deleted",
+    "stateUpdated": "State updated successfully",
+    "stateError": "Failed to update state",
+    "editState": "Edit State"
+  }
+}

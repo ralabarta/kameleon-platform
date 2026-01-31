@@ -1,0 +1,26 @@
+{
+  "general": {
+    "unknown": "Ocurrió un error desconocido",
+    "network": "Error de red. Por favor, verifique su conexión.",
+    "unauthorized": "No está autorizado para realizar esta acción",
+    "forbidden": "Acceso prohibido",
+    "notFound": "Recurso no encontrado",
+    "serverError": "Error del servidor. Por favor, inténtelo más tarde."
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "invalid": "Valor inválido",
+    "tooShort": "El valor es demasiado corto",
+    "tooLong": "El valor es demasiado largo",
+    "invalidEmail": "Dirección de correo inválida",
+    "invalidUrl": "URL inválida",
+    "invalidFormat": "Formato inválido"
+  },
+  "auth": {
+    "invalidCredentials": "Correo o contraseña inválidos",
+    "sessionExpired": "Su sesión ha expirado. Por favor, inicie sesión nuevamente.",
+    "accountLocked": "Su cuenta ha sido bloqueada",
+    "accountNotVerified": "Por favor, verifique su dirección de correo",
+    "passwordMismatch": "Las contraseñas no coinciden"
+  }
+}

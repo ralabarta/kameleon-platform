@@ -1,0 +1,7 @@
+/**
+ * useAuth Hook
+ *
+ * Hook to access authentication context.
+ */
+
+export { useAuth } from './AuthProvider';
