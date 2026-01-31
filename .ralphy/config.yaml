@@ -1,0 +1,13 @@
+project:
+  name: kameleon-platform
+  language: TypeScript
+  framework: ""
+  description: ""
+commands:
+  test: npm test
+  lint: npm run lint
+  build: npm run build
+rules:
+  - "# Kameleon Suite Constitution"
+boundaries:
+  never_touch: null
