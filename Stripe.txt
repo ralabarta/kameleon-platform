@@ -1,0 +1,10 @@
+Opción 1: Crear cuenta Stripe gratuita (Recomendado)
+Ve a stripe.com y crea una cuenta (gratis)
+En el Dashboard, asegúrate de estar en "Test mode" (toggle arriba a la derecha)
+Ve a Developers → API Keys y copia:
+Secret key → STRIPE_SECRET_KEY
+Publishable key → NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+Para webhooks locales, usa Stripe CLI:
+bash
+stripe listen --forward-to localhost:4000/api/webhooks/stripe
+Esto te dará el STRIPE_WEBHOOK_SECRET
