@@ -1,0 +1,1371 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+/// Tenant represents an organization/company in the multi-tenant system
+model Tenant {
+  id               String          @id @default(uuid()) @db.Uuid
+  slug             String          @unique @db.VarChar(63)
+  name             String          @db.VarChar(255)
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+  mfaEnforced      Boolean         @default(false) @map("mfa_enforced")
+  mfaRequired      Boolean         @default(false) @map("mfa_required")
+  archivedAt       DateTime?       @map("archived_at") @db.Timestamptz(6)
+  status           TenantStatus    @default(active)
+  stripeCustomerId String?         @unique @map("stripe_customer_id") @db.VarChar(100)
+  auditLogs           AuditLog[]
+  contactTags         ContactTag[]
+  contacts            Contact[]
+  memberships         Membership[]
+  roles               Role[]
+  subscription        Subscription?
+  tenantModules       TenantModule[]
+  settings            TenantSettings? @relation("TenantToSettings")
+  userGroups          UserGroup[]
+  // Project Management Module
+  projects            Project[]
+  methodologies       Methodology[]
+  workflows           Workflow[]
+  workItemTypes       WorkItemType[]
+  timeEntries         TimeEntry[]
+  financialCategories FinancialCategory[]
+  financialEntries    FinancialEntry[]
+  customFieldDefs     CustomFieldDefinition[]
+  customFieldValues   CustomFieldValue[]
+  notifications       Notification[]
+  importJobs          ImportJob[]
+
+  @@index([createdAt])
+  @@index([status])
+  @@map("tenants")
+}
+
+/// User represents an individual user who can belong to multiple tenants
+model User {
+  id               String                @id @default(uuid()) @db.Uuid
+  email            String                @unique @db.VarChar(255)
+  name             String                @db.VarChar(255)
+  hashedPassword   String                @map("hashed_password")
+  emailVerified    DateTime?             @map("email_verified") @db.Timestamptz(6)
+  createdAt        DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+  mfaBackupCodes   String?               @map("mfa_backup_codes")
+  mfaEnabled       Boolean               @default(false) @map("mfa_enabled")
+  mfaSecret        String?               @map("mfa_secret")
+  avatarUrl        String?               @map("avatar_url") @db.VarChar(500)
+  bio              String?
+  birthDate        DateTime?             @map("birth_date") @db.Date
+  city             String?               @db.VarChar(100)
+  company          String?               @db.VarChar(255)
+  country          String?               @db.VarChar(100)
+  department       String?               @db.VarChar(100)
+  gender           String?               @db.VarChar(20)
+  githubUrl        String?               @map("github_url") @db.VarChar(255)
+  jobTitle         String?               @map("job_title") @db.VarChar(100)
+  languages        String[]              @default([])
+  linkedinUrl      String?               @map("linkedin_url") @db.VarChar(255)
+  location         String?               @db.VarChar(100)
+  mobile           String?               @db.VarChar(30)
+  phone            String?               @db.VarChar(30)
+  skills           String[]              @default([])
+  timezone         String?               @db.VarChar(50)
+  twitterUrl       String?               @map("twitter_url") @db.VarChar(255)
+  websiteUrl       String?               @map("website_url") @db.VarChar(255)
+  auditLogs        AuditLog[]
+  memberships      Membership[]
+  mfaSetups        MfaSetup?
+  sessions         Session[]
+  superAdmin       SuperAdmin?
+  groupMemberships UserGroupMembership[]
+  preferences      UserPreferences?
+  // Project Management Module
+  projectMembers   ProjectMember[]
+  reportedItems    WorkItem[]        @relation("Reporter")
+  assignedItems    WorkItem[]        @relation("Assignee")
+  timeEntries      TimeEntry[]
+  timeApprovals    TimeEntry[]       @relation("TimeApprover")
+  financialEntries FinancialEntry[]
+  watchedItems     WorkItemWatcher[]
+  comments         Comment[]
+  attachments      Attachment[]
+  activityLogs     ActivityLog[]
+  notifications        Notification[]
+  passwordResetTokens  PasswordResetToken[]
+  importJobs           ImportJob[]
+  projectPreferences   UserProjectPreference[]
+
+  @@index([createdAt])
+  @@map("users")
+}
+
+/// Membership links a User to a Tenant with a specific Role and status
+model Membership {
+  id              String           @id @default(uuid()) @db.Uuid
+  tenantId        String           @map("tenant_id") @db.Uuid
+  userId          String           @map("user_id") @db.Uuid
+  roleId          String?          @map("role_id") @db.Uuid
+  status          MembershipStatus @default(invited)
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+  invitationToken InvitationToken?
+  role            Role?            @relation(fields: [roleId], references: [id])
+  tenant          Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, userId])
+  @@index([tenantId, id])
+  @@index([userId])
+  @@index([status])
+  @@map("memberships")
+}
+
+/// InvitationToken stores secure tokens for user invitations
+model InvitationToken {
+  id           String     @id @default(uuid()) @db.Uuid
+  membershipId String     @unique @map("membership_id") @db.Uuid
+  token        String     @unique @default(uuid()) @db.Uuid
+  expiresAt    DateTime   @map("expires_at") @db.Timestamptz(6)
+  usedAt       DateTime?  @map("used_at") @db.Timestamptz(6)
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  membership   Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([expiresAt])
+  @@map("invitation_tokens")
+}
+
+/// Role groups permissions and can be scoped to global, tenant, or resource level
+model Role {
+  id               String                @id @default(uuid()) @db.Uuid
+  tenantId         String?               @map("tenant_id") @db.Uuid
+  name             String                @db.VarChar(100)
+  description      String?               @db.VarChar(500)
+  isSystem         Boolean               @default(false) @map("is_system")
+  createdAt        DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+  scope            RoleScope             @default(tenant)
+  groupAssignments GroupRoleAssignment[]
+  memberships      Membership[]
+  rolePermissions  RolePermission[]
+  tenant           Tenant?               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  // Project Management Module
+  projectMembers   ProjectMember[]
+  importJobs       ImportJob[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId, id])
+  @@index([isSystem])
+  @@index([scope])
+  @@map("roles")
+}
+
+/// Permission is a global permission from the central catalog, synced from module manifests
+model Permission {
+  id              String             @id @default(uuid()) @db.Uuid
+  key             String             @unique @db.VarChar(100)
+  description     String             @db.VarChar(500)
+  module          String             @db.VarChar(50)
+  scopeSupport    String[]           @default(["all", "own"]) @map("scope_support")
+  createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  category        PermissionCategory @default(action)
+  resourceType    String?            @map("resource_type") @db.VarChar(50)
+  isSystem        Boolean            @default(false) @map("is_system")
+  rolePermissions RolePermission[]
+
+  @@index([module])
+  @@index([category])
+  @@map("permissions")
+}
+
+/// RolePermission is a junction table linking Roles to Permissions with optional scope
+model RolePermission {
+  id           String          @id @default(uuid()) @db.Uuid
+  roleId       String          @map("role_id") @db.Uuid
+  permissionId String          @map("permission_id") @db.Uuid
+  scope        PermissionScope @default(all)
+  createdAt    DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  permission   Permission      @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  role         Role            @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([roleId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+/// TenantModule tracks which modules are enabled for each tenant
+model TenantModule {
+  id        String   @id @default(uuid()) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  moduleKey String   @map("module_key") @db.VarChar(50)
+  enabled   Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, moduleKey])
+  @@index([tenantId, enabled])
+  @@map("tenant_modules")
+}
+
+/// Subscription defines the subscription plan and limits for a tenant
+model Subscription {
+  id                     String             @id @default(uuid()) @db.Uuid
+  tenantId               String             @unique @map("tenant_id") @db.Uuid
+  planKey                String?            @map("plan_key") @db.VarChar(50)
+  status                 SubscriptionStatus @default(active)
+  maxUsers               Int?               @map("max_users")
+  maxProjects            Int?               @map("max_projects")
+  allowedModules         String[]           @default([]) @map("allowed_modules")
+  renewalDate            DateTime?          @map("renewal_date") @db.Timestamptz(6)
+  createdAt              DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  planId                 String?            @map("plan_id") @db.Uuid
+  stripeCurrentPeriodEnd DateTime?          @map("stripe_current_period_end") @db.Timestamptz(6)
+  stripePriceId          String?            @map("stripe_price_id") @db.VarChar(100)
+  stripeSubscriptionId   String?            @unique @map("stripe_subscription_id") @db.VarChar(100)
+  plan                   SubscriptionPlan?  @relation(fields: [planId], references: [id])
+  tenant                 Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([planId])
+  @@index([planKey])
+  @@index([status])
+  @@index([renewalDate])
+  @@map("subscriptions")
+}
+
+/// AuditLog records critical actions for compliance and troubleshooting
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  userId     String?  @map("user_id") @db.Uuid
+  action     String   @db.VarChar(100)
+  entityType String   @map("entity_type") @db.VarChar(50)
+  entityId   String?  @map("entity_id") @db.Uuid
+  before     Json?
+  after      Json?
+  requestId  String   @map("request_id") @db.VarChar(100)
+  ipAddress  String?  @map("ip_address") @db.VarChar(45)
+  userAgent  String?  @map("user_agent")
+  timestamp  DateTime @default(now()) @db.Timestamptz(6)
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user       User?    @relation(fields: [userId], references: [id])
+
+  @@index([tenantId, timestamp(sort: Desc)])
+  @@index([tenantId, action])
+  @@index([tenantId, entityType, entityId])
+  @@index([userId])
+  @@index([requestId])
+  @@map("audit_logs")
+}
+
+/// Session stores user authentication sessions
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  token     String   @unique @db.VarChar(255)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+/// PasswordResetToken stores tokens for password reset flow
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  token     String    @db.VarChar(255)
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(6)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+/// MfaSetup stores pending MFA configuration before activation
+model MfaSetup {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @unique @map("user_id") @db.Uuid
+  secret    String
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("mfa_setups")
+}
+
+/// SuperAdmin identifies users who have global platform administration privileges
+model SuperAdmin {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @unique @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("super_admins")
+}
+
+/// PlatformSettings stores global platform configuration (branding, SEO, Stripe, etc.)
+model PlatformSettings {
+  id          String   @id @default(uuid()) @db.Uuid
+  key         String   @unique @db.VarChar(100)
+  value       String
+  description String?  @db.VarChar(500)
+  type        String   @default("text") @db.VarChar(50)
+  category    String   @default("general") @db.VarChar(50)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  isSecret    Boolean  @default(false) @map("is_secret")
+  updatedBy   String?  @map("updated_by") @db.Uuid
+
+  @@index([category])
+  @@map("platform_settings")
+}
+
+/// PlatformModule tracks module availability at the platform level
+/// Allows SuperAdmin to enable/disable modules globally
+model PlatformModule {
+  id        String   @id @default(uuid()) @db.Uuid
+  moduleKey String   @unique @map("module_key") @db.VarChar(50)
+  enabled   Boolean  @default(true)
+  status    String   @default("active") @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([enabled])
+  @@index([status])
+  @@map("platform_modules")
+}
+
+/// SubscriptionPlan defines available subscription tiers with limits and features
+model SubscriptionPlan {
+  id                   String         @id @default(uuid()) @db.Uuid
+  key                  String         @unique @db.VarChar(50)
+  name                 String         @db.VarChar(100)
+  description          String?
+  priceMonthly         Decimal?       @db.Decimal(10, 2)
+  priceYearly          Decimal?       @db.Decimal(10, 2)
+  maxUsers             Int
+  maxProjects          Int
+  allowedModules       String[]       @default([])
+  features             Json?
+  isActive             Boolean        @default(true) @map("is_active")
+  sortOrder            Int            @default(0) @map("sort_order")
+  createdAt            DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  stripeMonthlyPriceId String?        @map("stripe_monthly_price_id") @db.VarChar(100)
+  stripeProductId      String?        @map("stripe_product_id") @db.VarChar(100)
+  stripeYearlyPriceId  String?        @map("stripe_yearly_price_id") @db.VarChar(100)
+  subscriptions        Subscription[]
+
+  @@index([key])
+  @@index([isActive])
+  @@map("subscription_plans")
+}
+
+/// TenantSettings stores tenant-specific branding and configuration
+model TenantSettings {
+  id                       String   @id @default(uuid()) @db.Uuid
+  tenantId                 String   @unique @map("tenant_id") @db.Uuid
+  logoUrl                  String?  @map("logo_url") @db.VarChar(500)
+  faviconUrl               String?  @map("favicon_url") @db.VarChar(500)
+  primaryColor             String?  @default("#3b82f6") @map("primary_color") @db.VarChar(7)
+  secondaryColor           String?  @default("#8b5cf6") @map("secondary_color") @db.VarChar(7)
+  description              String?
+  timezone                 String   @default("UTC") @db.VarChar(50)
+  dateFormat               String   @default("YYYY-MM-DD") @map("date_format") @db.VarChar(20)
+  timeFormat               String   @default("HH:mm") @map("time_format") @db.VarChar(20)
+  allowSelfSignup          Boolean  @default(false) @map("allow_self_signup")
+  requireEmailVerification Boolean  @default(true) @map("require_email_verification")
+  customFields             Json?    @map("custom_fields")
+  createdAt                DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  tenant                   Tenant   @relation("TenantToSettings", fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@map("tenant_settings")
+}
+
+/// UserGroup allows grouping users within a tenant for role assignment
+model UserGroup {
+  id              String                @id @default(uuid()) @db.Uuid
+  tenantId        String                @map("tenant_id") @db.Uuid
+  name            String                @db.VarChar(100)
+  description     String?               @db.VarChar(500)
+  color           String?               @db.VarChar(7)
+  createdAt       DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+  roleAssignments GroupRoleAssignment[]
+  members         UserGroupMembership[]
+  tenant          Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+  @@map("user_groups")
+}
+
+/// UserGroupMembership links users to groups
+model UserGroupMembership {
+  id        String    @id @default(uuid()) @db.Uuid
+  groupId   String    @map("group_id") @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  group     UserGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+  @@index([groupId])
+  @@index([userId])
+  @@map("user_group_memberships")
+}
+
+/// GroupRoleAssignment links roles to user groups
+model GroupRoleAssignment {
+  id        String    @id @default(uuid()) @db.Uuid
+  groupId   String    @map("group_id") @db.Uuid
+  roleId    String    @map("role_id") @db.Uuid
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  group     UserGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  role      Role      @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, roleId])
+  @@index([groupId])
+  @@index([roleId])
+  @@map("group_role_assignments")
+}
+
+/// UserPreferences stores user-specific UI and notification preferences
+model UserPreferences {
+  id                 String   @id @default(uuid()) @db.Uuid
+  userId             String   @unique @map("user_id") @db.Uuid
+  theme              String   @default("light") @db.VarChar(20)
+  locale             String   @default("en") @db.VarChar(10)
+  emailNotifications Boolean  @default(true) @map("email_notifications")
+  pushNotifications  Boolean  @default(true) @map("push_notifications")
+  compactMode        Boolean  @default(false) @map("compact_mode")
+  sidebarOpen        Boolean  @default(true) @map("sidebar_open")
+  customPrefs        Json?    @map("custom_prefs")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("user_preferences")
+}
+
+/// Contact represents a person or company in the tenant's address book
+model Contact {
+  id           String                 @id @default(uuid()) @db.Uuid
+  tenantId     String                 @map("tenant_id") @db.Uuid
+  name         String                 @db.VarChar(255)
+  displayName  String?                @map("display_name") @db.VarChar(255)
+  type         ContactType            @default(individual)
+  parentId     String?                @map("parent_id") @db.Uuid
+  email        String?                @db.VarChar(255)
+  phone        String?                @db.VarChar(50)
+  mobile       String?                @db.VarChar(50)
+  website      String?                @db.VarChar(500)
+  street       String?                @db.VarChar(255)
+  street2      String?                @db.VarChar(255)
+  city         String?                @db.VarChar(100)
+  state        String?                @db.VarChar(100)
+  zip          String?                @db.VarChar(20)
+  country      String?                @db.VarChar(100)
+  taxId        String?                @map("tax_id") @db.VarChar(50)
+  jobTitle     String?                @map("job_title") @db.VarChar(100)
+  department   String?                @db.VarChar(100)
+  internalNote String?                @map("internal_note")
+  avatarUrl    String?                @map("avatar_url") @db.VarChar(500)
+  isActive     Boolean                @default(true) @map("is_active")
+  createdAt    DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
+  createdById  String?                @map("created_by_id") @db.Uuid
+  addresses    ContactAddress[]
+  notes        ContactNote[]
+  tags         ContactTagAssignment[]
+  parent       Contact?               @relation("ContactHierarchy", fields: [parentId], references: [id])
+  children     Contact[]              @relation("ContactHierarchy")
+  tenant       Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, name])
+  @@index([tenantId, email])
+  @@index([tenantId, type])
+  @@index([tenantId, isActive])
+  @@index([parentId])
+  @@map("contacts")
+}
+
+/// ContactTag for categorizing contacts
+model ContactTag {
+  id        String                 @id @default(uuid()) @db.Uuid
+  tenantId  String                 @map("tenant_id") @db.Uuid
+  name      String                 @db.VarChar(50)
+  color     String?                @db.VarChar(7)
+  createdAt DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
+  contacts  ContactTagAssignment[]
+  tenant    Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+  @@map("contact_tags")
+}
+
+/// ContactTagAssignment - junction table linking contacts to tags
+model ContactTagAssignment {
+  id        String     @id @default(uuid()) @db.Uuid
+  contactId String     @map("contact_id") @db.Uuid
+  tagId     String     @map("tag_id") @db.Uuid
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  contact   Contact    @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  tag       ContactTag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([contactId, tagId])
+  @@index([contactId])
+  @@index([tagId])
+  @@map("contact_tag_assignments")
+}
+
+/// ContactAddress for multiple addresses per contact (invoice, delivery, etc.)
+model ContactAddress {
+  id        String   @id @default(uuid()) @db.Uuid
+  contactId String   @map("contact_id") @db.Uuid
+  type      String   @db.VarChar(20)
+  label     String?  @db.VarChar(100)
+  street    String?  @db.VarChar(255)
+  street2   String?  @db.VarChar(255)
+  city      String?  @db.VarChar(100)
+  state     String?  @db.VarChar(100)
+  zip       String?  @db.VarChar(20)
+  country   String?  @db.VarChar(100)
+  isDefault Boolean  @default(false) @map("is_default")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  contact   Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@index([contactId])
+  @@index([contactId, type])
+  @@map("contact_addresses")
+}
+
+/// ContactNote for activity tracking and internal notes
+model ContactNote {
+  id        String   @id @default(uuid()) @db.Uuid
+  contactId String   @map("contact_id") @db.Uuid
+  authorId  String?  @map("author_id") @db.Uuid
+  content   String
+  isPinned  Boolean  @default(false) @map("is_pinned")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  contact   Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@index([contactId, createdAt(sort: Desc)])
+  @@index([contactId, isPinned])
+  @@map("contact_notes")
+}
+
+/// Currency for monetary operations (Odoo res.currency inspired)
+model Currency {
+  id            String    @id @default(uuid()) @db.Uuid
+  code          String    @unique @db.VarChar(3)
+  name          String    @db.VarChar(100)
+  symbol        String    @db.VarChar(10)
+  symbolBefore  Boolean   @default(true) @map("symbol_before")
+  decimalPlaces Int       @default(2) @map("decimal_places")
+  rounding      Decimal   @default(0.01) @db.Decimal(10, 4)
+  isActive      Boolean   @default(true) @map("is_active")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  countries     Country[]
+
+  @@index([code])
+  @@index([isActive])
+  @@map("currencies")
+}
+
+/// Country for geographic data (Odoo res.country inspired)
+model Country {
+  id            String         @id @default(uuid()) @db.Uuid
+  code          String         @unique @db.VarChar(2)
+  code3         String?        @db.VarChar(3)
+  name          String         @db.VarChar(100)
+  phoneCode     String?        @map("phone_code") @db.VarChar(10)
+  currencyId    String?        @map("currency_id") @db.Uuid
+  addressFormat String?        @map("address_format")
+  vatLabel      String?        @map("vat_label") @db.VarChar(50)
+  isActive      Boolean        @default(true) @map("is_active")
+  createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  currency      Currency?      @relation(fields: [currencyId], references: [id])
+  states        CountryState[]
+
+  @@index([code])
+  @@index([isActive])
+  @@map("countries")
+}
+
+/// CountryState for states/provinces within a country
+model CountryState {
+  id        String   @id @default(uuid()) @db.Uuid
+  countryId String   @map("country_id") @db.Uuid
+  code      String   @db.VarChar(10)
+  name      String   @db.VarChar(100)
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  country   Country  @relation(fields: [countryId], references: [id], onDelete: Cascade)
+
+  @@unique([countryId, code])
+  @@index([countryId])
+  @@map("country_states")
+}
+
+/// BackupJob tracks database backup operations
+model BackupJob {
+  id           String    @id @default(uuid()) @db.Uuid
+  filename     String    @db.VarChar(255)
+  size         BigInt?
+  status       String    @default("pending") @db.VarChar(20)
+  type         String    @default("manual") @db.VarChar(20)
+  error        String?
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  completedAt  DateTime? @map("completed_at") @db.Timestamptz(6)
+  createdById  String?   @map("created_by_id") @db.Uuid
+  authTag      String?   @map("auth_tag") @db.VarChar(32)
+  checksum     String?   @db.VarChar(64)
+  encryptionIv String?   @map("encryption_iv") @db.VarChar(32)
+  isEncrypted  Boolean   @default(true) @map("is_encrypted")
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("backup_jobs")
+}
+
+/// BackupSchedule stores backup scheduling configuration
+model BackupSchedule {
+  id             String    @id @default(uuid()) @db.Uuid
+  enabled        Boolean   @default(false)
+  cronExpression String    @map("cron_expression") @db.VarChar(100)
+  retentionDays  Int       @default(30) @map("retention_days")
+  lastRunAt      DateTime? @map("last_run_at") @db.Timestamptz(6)
+  nextRunAt      DateTime? @map("next_run_at") @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("backup_schedules")
+}
+
+/// Import job status
+enum ImportJobStatus {
+  pending    @map("pending")
+  processing @map("processing")
+  completed  @map("completed")
+  failed     @map("failed")
+
+  @@map("import_job_status")
+}
+
+/// Import job for bulk operations
+model ImportJob {
+  id             String          @id @default(uuid()) @db.Uuid
+  tenantId       String          @map("tenant_id") @db.Uuid
+  userId         String          @map("user_id") @db.Uuid
+  type           String          @db.VarChar(50)
+  status         ImportJobStatus @default(pending)
+  totalRows      Int             @default(0) @map("total_rows")
+  processedRows  Int             @default(0) @map("processed_rows")
+  successfulRows Int             @default(0) @map("successful_rows")
+  failedRows     Int             @default(0) @map("failed_rows")
+  data           Json?
+  errors         Json?
+  roleId         String?         @map("role_id") @db.Uuid
+  completedAt    DateTime?       @map("completed_at") @db.Timestamptz(6)
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role?  @relation(fields: [roleId], references: [id])
+
+  @@index([tenantId, status])
+  @@index([userId])
+  @@map("import_jobs")
+}
+
+enum MembershipStatus {
+  invited   @map("invited")
+  active    @map("active")
+  suspended @map("suspended")
+
+  @@map("membership_status")
+}
+
+enum SubscriptionStatus {
+  trial    @map("trial")
+  active   @map("active")
+  past_due @map("past_due")
+  canceled @map("canceled")
+
+  @@map("subscription_status")
+}
+
+enum PermissionScope {
+  all  @map("all")
+  own  @map("own")
+  team @map("team")
+
+  @@map("permission_scope")
+}
+
+enum ContactType {
+  individual @map("individual")
+  company    @map("company")
+
+  @@map("contact_type")
+}
+
+enum TenantStatus {
+  active      @map("active")
+  deactivated @map("deactivated")
+  archived    @map("archived")
+
+  @@map("tenant_status")
+}
+
+enum RoleScope {
+  global   @map("global")
+  tenant   @map("tenant")
+  resource @map("resource")
+
+  @@map("role_scope")
+}
+
+enum PermissionCategory {
+  action @map("action")
+  field  @map("field")
+  ui     @map("ui")
+
+  @@map("permission_category")
+}
+
+// =====================================
+// PROJECT MANAGEMENT MODULE
+// =====================================
+
+/// Work item state categories
+enum WorkItemStateCategory {
+  open        @map("open")
+  in_progress @map("in_progress")
+  done        @map("done")
+  cancelled   @map("cancelled")
+
+  @@map("work_item_state_category")
+}
+
+/// Time entry approval status
+enum TimeEntryStatus {
+  draft     @map("draft")
+  submitted @map("submitted")
+  approved  @map("approved")
+  rejected  @map("rejected")
+  locked    @map("locked")
+
+  @@map("time_entry_status")
+}
+
+/// Financial entry status
+enum FinancialEntryStatus {
+  draft    @map("draft")
+  pending  @map("pending")
+  approved @map("approved")
+  paid     @map("paid")
+
+  @@map("financial_entry_status")
+}
+
+/// Container types (phases, sprints, epics, etc.)
+enum ContainerType {
+  phase        @map("phase")
+  stage        @map("stage")
+  epic         @map("epic")
+  sprint       @map("sprint")
+  board_column @map("board_column")
+  milestone    @map("milestone")
+  custom       @map("custom")
+
+  @@map("container_type")
+}
+
+/// Financial entry direction
+enum FinancialDirection {
+  expense @map("expense")
+  revenue @map("revenue")
+
+  @@map("financial_direction")
+}
+
+/// Financial bucket types
+enum FinancialBucket {
+  budget    @map("budget")
+  plan      @map("plan")
+  committed @map("committed")
+  actual    @map("actual")
+
+  @@map("financial_bucket")
+}
+
+/// Work item link types
+enum WorkItemLinkType {
+  blocks      @map("blocks")
+  is_blocked  @map("is_blocked")
+  relates_to  @map("relates_to")
+  duplicates  @map("duplicates")
+  parent_of   @map("parent_of")
+  child_of    @map("child_of")
+
+  @@map("work_item_link_type")
+}
+
+/// Project status
+enum ProjectStatus {
+  active    @map("active")
+  on_hold   @map("on_hold")
+  completed @map("completed")
+  archived  @map("archived")
+
+  @@map("project_status")
+}
+
+// =====================================
+// PROJECT MANAGEMENT MODELS
+// =====================================
+
+/// Methodology defines project templates with allowed types and workflows
+model Methodology {
+  id                String   @id @default(uuid()) @db.Uuid
+  tenantId          String?  @map("tenant_id") @db.Uuid
+  name              String   @db.VarChar(100)
+  description       String?  @db.VarChar(500)
+  isSystem          Boolean  @default(false) @map("is_system")
+  defaultWorkflowId String?  @map("default_workflow_id") @db.Uuid
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant          Tenant?                     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  defaultWorkflow Workflow?                   @relation("DefaultWorkflow", fields: [defaultWorkflowId], references: [id])
+  projects        Project[]
+  workItemTypes   MethodologyWorkItemType[]
+  containerTypes  MethodologyContainerType[]
+
+  @@unique([tenantId, name])
+  @@map("methodologies")
+}
+
+/// Links work item types to methodologies
+model MethodologyWorkItemType {
+  id             String @id @default(uuid()) @db.Uuid
+  methodologyId  String @map("methodology_id") @db.Uuid
+  workItemTypeId String @map("work_item_type_id") @db.Uuid
+
+  methodology  Methodology  @relation(fields: [methodologyId], references: [id], onDelete: Cascade)
+  workItemType WorkItemType @relation(fields: [workItemTypeId], references: [id], onDelete: Cascade)
+
+  @@unique([methodologyId, workItemTypeId])
+  @@map("methodology_work_item_types")
+}
+
+/// Links container types to methodologies
+model MethodologyContainerType {
+  id            String        @id @default(uuid()) @db.Uuid
+  methodologyId String        @map("methodology_id") @db.Uuid
+  containerType ContainerType
+
+  methodology Methodology @relation(fields: [methodologyId], references: [id], onDelete: Cascade)
+
+  @@unique([methodologyId, containerType])
+  @@map("methodology_container_types")
+}
+
+/// Project is the main container for work items
+model Project {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  methodologyId String?       @map("methodology_id") @db.Uuid
+  name          String        @db.VarChar(255)
+  description   String?       @db.VarChar(2000)
+  codePrefix    String        @map("code_prefix") @db.VarChar(10)
+  nextNumber    Int           @default(1) @map("next_number")
+  status        ProjectStatus @default(active)
+  color         String?       @db.VarChar(7) // Hex color like #FF5733
+  currency      String        @default("USD") @db.VarChar(3)
+  timezone      String        @default("UTC") @db.VarChar(50)
+  startDate     DateTime?     @map("start_date") @db.Date
+  endDate       DateTime?     @map("end_date") @db.Date
+  archivedAt    DateTime?     @map("archived_at") @db.Timestamptz(6)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant          Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  methodology     Methodology?            @relation(fields: [methodologyId], references: [id])
+  members         ProjectMember[]
+  containers      Container[]
+  workItems       WorkItem[]
+  timeEntries     TimeEntry[]
+  financials      FinancialEntry[]
+  userPreferences UserProjectPreference[]
+
+  @@unique([tenantId, codePrefix])
+  @@index([tenantId, status])
+  @@map("projects")
+}
+
+/// ProjectMember links users to projects with roles
+model ProjectMember {
+  id        String   @id @default(uuid()) @db.Uuid
+  projectId String   @map("project_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  roleId    String?  @map("role_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role    Role?   @relation(fields: [roleId], references: [id])
+
+  @@unique([projectId, userId])
+  @@map("project_members")
+}
+
+/// UserProjectPreference stores user-specific project preferences (pinning, last access)
+model UserProjectPreference {
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String    @map("user_id") @db.Uuid
+  projectId      String    @map("project_id") @db.Uuid
+  isPinned       Boolean   @default(false) @map("is_pinned")
+  lastAccessedAt DateTime? @map("last_accessed_at") @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, projectId])
+  @@index([userId, isPinned])
+  @@index([userId, lastAccessedAt])
+  @@map("user_project_preferences")
+}
+
+/// Container groups work items (phases, sprints, epics, etc.)
+model Container {
+  id            String        @id @default(uuid()) @db.Uuid
+  projectId     String        @map("project_id") @db.Uuid
+  parentId      String?       @map("parent_id") @db.Uuid
+  containerType ContainerType @map("container_type")
+  name          String        @db.VarChar(255)
+  description   String?       @db.VarChar(1000)
+  orderIndex    Int           @default(0) @map("order_index")
+  startPlan     DateTime?     @map("start_plan") @db.Date
+  endPlan       DateTime?     @map("end_plan") @db.Date
+  startActual   DateTime?     @map("start_actual") @db.Date
+  endActual     DateTime?     @map("end_actual") @db.Date
+  isClosed      Boolean       @default(false) @map("is_closed")
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  project   Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  parent    Container?  @relation("ContainerHierarchy", fields: [parentId], references: [id])
+  children  Container[] @relation("ContainerHierarchy")
+  workItems WorkItem[]
+
+  @@index([projectId, containerType])
+  @@map("containers")
+}
+
+/// WorkItemType defines types like Bug, Task, Story, Epic
+model WorkItemType {
+  id         String   @id @default(uuid()) @db.Uuid
+  tenantId   String?  @map("tenant_id") @db.Uuid
+  name       String   @db.VarChar(100)
+  icon       String?  @db.VarChar(50)
+  color      String?  @db.VarChar(7)
+  workflowId String?  @map("workflow_id") @db.Uuid
+  isSystem   Boolean  @default(false) @map("is_system")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant        Tenant?                   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  workflow      Workflow?                 @relation(fields: [workflowId], references: [id])
+  workItems     WorkItem[]
+  methodologies MethodologyWorkItemType[]
+
+  @@unique([tenantId, name])
+  @@map("work_item_types")
+}
+
+/// Workflow defines state machines for work items
+model Workflow {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String?  @map("tenant_id") @db.Uuid
+  name        String   @db.VarChar(100)
+  description String?  @db.VarChar(500)
+  isSystem    Boolean  @default(false) @map("is_system")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant            Tenant?              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  states            WorkflowState[]
+  transitions       WorkflowTransition[]
+  workItemTypes     WorkItemType[]
+  defaultForMethods Methodology[]        @relation("DefaultWorkflow")
+
+  @@unique([tenantId, name])
+  @@map("workflows")
+}
+
+/// WorkflowState represents a state in the workflow
+model WorkflowState {
+  id         String                @id @default(uuid()) @db.Uuid
+  workflowId String                @map("workflow_id") @db.Uuid
+  name       String                @db.VarChar(100)
+  category   WorkItemStateCategory
+  orderIndex Int                   @default(0) @map("order_index")
+  isInitial  Boolean               @default(false) @map("is_initial")
+  isTerminal Boolean               @default(false) @map("is_terminal")
+  color      String?               @db.VarChar(7)
+
+  workflow        Workflow             @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  workItems       WorkItem[]
+  transitionsFrom WorkflowTransition[] @relation("FromState")
+  transitionsTo   WorkflowTransition[] @relation("ToState")
+
+  @@unique([workflowId, name])
+  @@map("workflow_states")
+}
+
+/// WorkflowTransition defines allowed state changes
+model WorkflowTransition {
+  id            String  @id @default(uuid()) @db.Uuid
+  workflowId    String  @map("workflow_id") @db.Uuid
+  fromStateId   String  @map("from_state_id") @db.Uuid
+  toStateId     String  @map("to_state_id") @db.Uuid
+  name          String? @db.VarChar(100)
+  permissionKey String? @map("permission_key") @db.VarChar(100)
+
+  workflow  Workflow      @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  fromState WorkflowState @relation("FromState", fields: [fromStateId], references: [id], onDelete: Cascade)
+  toState   WorkflowState @relation("ToState", fields: [toStateId], references: [id], onDelete: Cascade)
+
+  @@unique([workflowId, fromStateId, toStateId])
+  @@map("workflow_transitions")
+}
+
+/// WorkItem is the core entity (task, bug, story, etc.)
+model WorkItem {
+  id              String    @id @default(uuid()) @db.Uuid
+  projectId       String    @map("project_id") @db.Uuid
+  containerId     String?   @map("container_id") @db.Uuid
+  typeId          String    @map("type_id") @db.Uuid
+  stateId         String    @map("state_id") @db.Uuid
+  key             String    @db.VarChar(20)
+  title           String    @db.VarChar(500)
+  description     String?
+  priority        Int       @default(2)
+  orderIndex      Int       @default(0) @map("order_index")
+  reporterId      String?   @map("reporter_id") @db.Uuid
+  assigneeId      String?   @map("assignee_id") @db.Uuid
+  estimateMinutes Int?      @map("estimate_minutes")
+  loggedMinutes   Int       @default(0) @map("logged_minutes")
+  dueDate         DateTime? @map("due_date") @db.Date
+  resolvedAt      DateTime? @map("resolved_at") @db.Timestamptz(6)
+  archivedAt      DateTime? @map("archived_at") @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  project     Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  container   Container?         @relation(fields: [containerId], references: [id])
+  type        WorkItemType       @relation(fields: [typeId], references: [id])
+  state       WorkflowState      @relation(fields: [stateId], references: [id])
+  reporter    User?              @relation("Reporter", fields: [reporterId], references: [id])
+  assignee    User?              @relation("Assignee", fields: [assigneeId], references: [id])
+  tasks       WorkItemTask[]
+  linksFrom   WorkItemLink[]     @relation("LinkFrom")
+  linksTo     WorkItemLink[]     @relation("LinkTo")
+  timeEntries TimeEntry[]
+  watchers    WorkItemWatcher[]
+  comments    Comment[]
+  attachments Attachment[]
+  activities  ActivityLog[]
+  recurrence  WorkItemRecurrence?
+  financials  FinancialEntry[]
+
+  @@unique([projectId, key])
+  @@index([projectId, stateId])
+  @@index([projectId, assigneeId])
+  @@map("work_items")
+}
+
+/// WorkItemTask is a subtask/checklist item
+model WorkItemTask {
+  id         String   @id @default(uuid()) @db.Uuid
+  workItemId String   @map("work_item_id") @db.Uuid
+  title      String   @db.VarChar(500)
+  isDone     Boolean  @default(false) @map("is_done")
+  orderIndex Int      @default(0) @map("order_index")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  workItem WorkItem @relation(fields: [workItemId], references: [id], onDelete: Cascade)
+
+  @@map("work_item_tasks")
+}
+
+/// WorkItemLink connects related work items
+model WorkItemLink {
+  id         String           @id @default(uuid()) @db.Uuid
+  fromItemId String           @map("from_item_id") @db.Uuid
+  toItemId   String           @map("to_item_id") @db.Uuid
+  linkType   WorkItemLinkType @map("link_type")
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  fromItem WorkItem @relation("LinkFrom", fields: [fromItemId], references: [id], onDelete: Cascade)
+  toItem   WorkItem @relation("LinkTo", fields: [toItemId], references: [id], onDelete: Cascade)
+
+  @@unique([fromItemId, toItemId, linkType])
+  @@map("work_item_links")
+}
+
+/// WorkItemWatcher tracks users watching a work item
+model WorkItemWatcher {
+  id         String   @id @default(uuid()) @db.Uuid
+  workItemId String   @map("work_item_id") @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  workItem WorkItem @relation(fields: [workItemId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workItemId, userId])
+  @@map("work_item_watchers")
+}
+
+/// WorkItemRecurrence for recurring tasks
+model WorkItemRecurrence {
+  id         String   @id @default(uuid()) @db.Uuid
+  workItemId String   @unique @map("work_item_id") @db.Uuid
+  pattern    String   @db.VarChar(50)
+  interval   Int      @default(1)
+  nextRun    DateTime @map("next_run") @db.Timestamptz(6)
+
+  workItem WorkItem @relation(fields: [workItemId], references: [id], onDelete: Cascade)
+
+  @@map("work_item_recurrences")
+}
+
+/// TimeEntry tracks time logged against work items
+model TimeEntry {
+  id              String          @id @default(uuid()) @db.Uuid
+  tenantId        String          @map("tenant_id") @db.Uuid
+  projectId       String          @map("project_id") @db.Uuid
+  workItemId      String?         @map("work_item_id") @db.Uuid
+  userId          String          @map("user_id") @db.Uuid
+  date            DateTime        @db.Date
+  durationMinutes Int             @map("duration_minutes")
+  description     String?         @db.VarChar(1000)
+  isBillable      Boolean         @default(true) @map("is_billable")
+  status          TimeEntryStatus @default(draft)
+  approvedById    String?         @map("approved_by_id") @db.Uuid
+  approvedAt      DateTime?       @map("approved_at") @db.Timestamptz(6)
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant     Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  project    Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workItem   WorkItem? @relation(fields: [workItemId], references: [id])
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  approvedBy User?     @relation("TimeApprover", fields: [approvedById], references: [id])
+
+  @@index([projectId, userId, date])
+  @@index([tenantId, status])
+  @@map("time_entries")
+}
+
+/// FinancialCategory for budget categorization
+model FinancialCategory {
+  id        String             @id @default(uuid()) @db.Uuid
+  tenantId  String?            @map("tenant_id") @db.Uuid
+  name      String             @db.VarChar(100)
+  code      String             @db.VarChar(20)
+  direction FinancialDirection
+  isSystem  Boolean            @default(false) @map("is_system")
+  isActive  Boolean            @default(true) @map("is_active")
+  createdAt DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant  Tenant?          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  entries FinancialEntry[]
+
+  @@unique([tenantId, code])
+  @@map("financial_categories")
+}
+
+/// FinancialEntry tracks budget, planned, committed, and actual costs/revenue
+model FinancialEntry {
+  id          String               @id @default(uuid()) @db.Uuid
+  tenantId    String               @map("tenant_id") @db.Uuid
+  projectId   String               @map("project_id") @db.Uuid
+  workItemId  String?              @map("work_item_id") @db.Uuid
+  categoryId  String?              @map("category_id") @db.Uuid
+  direction   FinancialDirection
+  bucket      FinancialBucket
+  amount      Decimal              @db.Decimal(15, 2)
+  currency    String               @default("USD") @db.VarChar(3)
+  date        DateTime             @db.Date
+  description String?              @db.VarChar(1000)
+  vendorName  String?              @map("vendor_name") @db.VarChar(255)
+  externalRef String?              @map("external_ref") @db.VarChar(100)
+  status      FinancialEntryStatus @default(draft)
+  createdById String?              @map("created_by_id") @db.Uuid
+  createdAt   DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant    Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  project   Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  workItem  WorkItem?          @relation(fields: [workItemId], references: [id], onDelete: SetNull)
+  category  FinancialCategory? @relation(fields: [categoryId], references: [id])
+  createdBy User?              @relation(fields: [createdById], references: [id])
+
+  @@index([projectId, direction, bucket])
+  @@index([workItemId])
+  @@index([tenantId, date])
+  @@map("financial_entries")
+}
+
+/// Comment on work items
+model Comment {
+  id         String   @id @default(uuid()) @db.Uuid
+  workItemId String   @map("work_item_id") @db.Uuid
+  authorId   String   @map("author_id") @db.Uuid
+  content    String
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  workItem WorkItem @relation(fields: [workItemId], references: [id], onDelete: Cascade)
+  author   User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([workItemId, createdAt])
+  @@map("comments")
+}
+
+/// Attachment on work items
+model Attachment {
+  id           String   @id @default(uuid()) @db.Uuid
+  workItemId   String   @map("work_item_id") @db.Uuid
+  uploaderId   String   @map("uploader_id") @db.Uuid
+  fileName     String   @map("file_name") @db.VarChar(255)
+  fileSize     Int      @map("file_size")
+  mimeType     String   @map("mime_type") @db.VarChar(100)
+  storageKey   String   @map("storage_key") @db.VarChar(500)
+  thumbnailKey String?  @map("thumbnail_key") @db.VarChar(500)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  workItem WorkItem @relation(fields: [workItemId], references: [id], onDelete: Cascade)
+  uploader User     @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+
+  @@map("attachments")
+}
+
+/// CustomFieldDefinition for dynamic fields
+model CustomFieldDefinition {
+  id         String   @id @default(uuid()) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  scope      String   @db.VarChar(50)
+  typeId     String?  @map("type_id") @db.Uuid
+  key        String   @db.VarChar(50)
+  label      String   @db.VarChar(100)
+  fieldType  String   @map("field_type") @db.VarChar(20)
+  isRequired Boolean  @default(false) @map("is_required")
+  options    Json?
+  validation Json?
+  defaultValue Json?   @map("default_value")
+  orderIndex Int      @default(0) @map("order_index")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  values CustomFieldValue[]
+
+  @@unique([tenantId, scope, key])
+  @@map("custom_field_definitions")
+}
+
+/// CustomFieldValue stores field values
+model CustomFieldValue {
+  id           String   @id @default(uuid()) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  definitionId String   @map("definition_id") @db.Uuid
+  entityType   String   @map("entity_type") @db.VarChar(50)
+  entityId     String   @map("entity_id") @db.Uuid
+  value        Json
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant     Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  definition CustomFieldDefinition @relation(fields: [definitionId], references: [id], onDelete: Cascade)
+
+  @@unique([definitionId, entityId])
+  @@map("custom_field_values")
+}
+
+/// ActivityLog for work item history
+model ActivityLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  workItemId String   @map("work_item_id") @db.Uuid
+  userId     String?  @map("user_id") @db.Uuid
+  action     String   @db.VarChar(50)
+  field      String?  @db.VarChar(50)
+  oldValue   String?  @map("old_value")
+  newValue   String?  @map("new_value")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  workItem WorkItem @relation(fields: [workItemId], references: [id], onDelete: Cascade)
+  user     User?    @relation(fields: [userId], references: [id])
+
+  @@index([workItemId, createdAt])
+  @@map("activity_logs")
+}
+
+/// Notification for user alerts
+model Notification {
+  id         String    @id @default(uuid()) @db.Uuid
+  tenantId   String    @map("tenant_id") @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  eventType  String    @map("event_type") @db.VarChar(50)
+  entityType String    @map("entity_type") @db.VarChar(50)
+  entityId   String    @map("entity_id") @db.Uuid
+  title      String    @db.VarChar(255)
+  payload    Json      @default("{}")
+  readAt     DateTime? @map("read_at") @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@index([tenantId, createdAt])
+  @@map("notifications")
+}

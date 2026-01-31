@@ -1,0 +1,23 @@
+{
+  "name": "@kameleon/platform-authz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RBAC authorization helpers and permission checking for Kameleon Platform",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "clean": "rm -rf node_modules dist .turbo",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@kameleon/platform-types": "workspace:*",
+    "@trpc/server": "^10.45.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4"
+  }
+}
