@@ -1,0 +1,77 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  deploy-staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    environment: staging
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Generate Prisma Client
+        run: npm run db:generate
+      
+      - name: Build
+        run: npm run build
+      
+      - name: Run Database Migrations
+        env:
+          DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+        run: npm run db:migrate:deploy
+      
+      # Deploy API
+      - name: Deploy API to Staging
+        run: |
+          echo "Deploying API to staging..."
+          # Add your deployment commands here
+          # Examples:
+          # - docker build and push
+          # - fly.io deploy
+          # - Railway deploy
+          # - Render deploy
+      
+      # Deploy Web
+      - name: Deploy Web to Staging
+        run: |
+          echo "Deploying Web to staging..."
+          # Add your deployment commands here
+          # For Vercel:
+          # npx vercel --prod --token=${{ secrets.VERCEL_TOKEN }}
+      
+      # Deploy Worker
+      - name: Deploy Worker to Staging
+        run: |
+          echo "Deploying Worker to staging..."
+          # Add your deployment commands here
+      
+      # Smoke tests
+      - name: Run Smoke Tests
+        env:
+          STAGING_URL: ${{ vars.STAGING_URL }}
+        run: |
+          echo "Running smoke tests against staging..."
+          # curl -f ${STAGING_URL}/api/trpc/health.live || exit 1
+      
+      - name: Notify Team
+        if: always()
+        run: |
+          echo "Deployment completed with status: ${{ job.status }}"
+          # Add Slack/Discord notification here
